@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ordre Royal de la Confrerie du Taste-Cerises de Biercee</title>
-  <meta name="description" content="Confrerie gastronomique fondee en 1975 a Biercee. Gardiens de La Flambee, de la tarte aux cerises et du folklore wallon.">
-  <meta property="og:title" content="Ordre Royal de la Confrerie du Taste-Cerises de Biercee">
-  <meta property="og:description" content="Heritiers du gout, Gardiens de Biercee. Depuis 1975.">
+  <title>Ordre Royal de la Confrérie du Taste-Cerises de Biercée</title>
+  <meta name="description" content="Confrérie gastronomique fondée en 1975 à Biercée. Gardiens de La Flambée, de la tarte aux cerises et du folklore wallon.">
+  <meta property="og:title" content="Ordre Royal de la Confrérie du Taste-Cerises de Biercée">
+  <meta property="og:description" content="Héritiers du goût, Gardiens de Biercée. Depuis 1975.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -411,10 +411,11 @@
     #symboles { background: var(--creme); }
     .symboles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
       gap: 2rem;
       max-width: 1100px;
       margin: 0 auto;
+      justify-content: center;
     }
     .symbole-card {
       background: #fff;
@@ -479,9 +480,9 @@
       transition: transform 0.5s ease;
     }
     .gallery-item:hover img { transform: scale(1.06); }
-    .gallery-item.large { grid-column: span 5; grid-row: span 2; min-height: 320px; }
-    .gallery-item.medium { grid-column: span 4; min-height: 200px; }
-    .gallery-item.small { grid-column: span 3; min-height: 200px; }
+    .gallery-item.large,
+    .gallery-item.medium,
+    .gallery-item.small { grid-column: span 4; min-height: 280px; }
     .gallery-caption {
       position: absolute;
       bottom: 0; left: 0; right: 0;
@@ -545,10 +546,11 @@
     }
     .chapitre-programme {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 260px));
       gap: 1.5rem;
       margin: 3rem auto;
       max-width: 900px;
+      justify-content: center;
     }
     .programme-item {
       background: rgba(255,255,255,0.1);
@@ -599,7 +601,7 @@
       margin: 0 auto;
     }
     .footer-logo-wrap { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-    .footer-logo-wrap img { height: 48px; width: auto; }
+    .footer-logo-wrap img { height: 48px; width: auto; background: rgba(255,255,255,0.9); border-radius: 50%; padding: 4px; }
     .footer-logo-text { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--or); }
     .footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 300px; font-style: italic; }
     .footer-col h4 { font-family: 'Cinzel', serif; font-size: 0.88rem; color: #fff; margin-bottom: 1rem; }
@@ -641,8 +643,8 @@
       .timeline-item:nth-child(odd) .timeline-content,
       .timeline-item:nth-child(even) .timeline-content { width: 100%; margin: 0; }
 
-      .gallery-item.large { grid-column: span 7; }
-      .gallery-item.medium { grid-column: span 5; }
+      .gallery-item.large,
+      .gallery-item.medium,
       .gallery-item.small { grid-column: span 6; }
 
       .join-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -666,6 +668,29 @@
     .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
     .hamburger span { transform-origin: center; }
+
+    /* ── FALLING CHERRIES ── */
+    .cherry-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 998;
+      overflow: hidden;
+    }
+    .cherry-particle {
+      position: absolute;
+      top: -30px;
+      font-size: 1rem;
+      will-change: transform, opacity;
+      animation: cherry-fall linear forwards;
+    }
+    @keyframes cherry-fall {
+      0% { opacity: 0.75; transform: translateY(0) rotate(0deg) translateX(0); }
+      25% { transform: translateY(25vh) rotate(90deg) translateX(15px); }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(-10px); }
+      75% { transform: translateY(75vh) rotate(270deg) translateX(12px); }
+      100% { opacity: 0; transform: translateY(105vh) rotate(360deg) translateX(-8px); }
+    }
 
     /* ── BACK TO TOP ── */
     .back-to-top {
@@ -840,14 +865,14 @@
     <div class="hero-bg"></div>
     <div class="hero-content">
       <img src="images/pocket-logo.png" alt="Blason" class="hero-seal">
-      <p class="hero-subtitle">Depuis 1975 &middot; Biercee, Wallonie</p>
+      <p class="hero-subtitle">Depuis 1975 &middot; Biercée, Wallonie</p>
       <h1>
-        Ordre Royal de la Confrerie
+        Ordre Royal de la Confrérie
         <span>du Taste-Cerises</span>
       </h1>
-      <p class="hero-tagline">&laquo; Heritiers du gout, Gardiens de Biercee &raquo;</p>
+      <p class="hero-tagline">&laquo; Héritiers du goût, Gardiens de Biercée &raquo;</p>
       <div class="hero-actions">
-        <a href="#histoire" class="btn btn-primary">Decouvrir l'Ordre</a>
+        <a href="#histoire" class="btn btn-primary">Découvrir l'Ordre</a>
         <a href="#terroir" class="btn btn-outline">Nos Produits</a>
       </div>
     </div>
@@ -867,6 +892,7 @@
     <div class="section-header fade-up">
       <p class="section-tag">Notre Patrimoine</p>
       <h2 class="section-title">Une Histoire de Passion</h2>
+
       <div class="section-divider"></div>
     </div>
     <div class="timeline">
@@ -876,7 +902,7 @@
           <img src="images/logo-blason.png" alt="Cerises de Biercee" class="timeline-photo" style="object-fit:contain;background:#faf7f0;padding:1rem;" loading="lazy">
           <div class="timeline-body">
             <div class="timeline-year">~1850 &mdash; Les Origines</div>
-            <p class="timeline-text">Au village de Biercee (Bos d'Vilers), la cerise devient le fruit le plus rentable. En 1875, elle est sacree fruit fetiche de la fete locale &mdash; la Ducasse aux Cerises de Biercee.</p>
+            <p class="timeline-text">Au village de Biercée (Bos d'Vilers), la cerise devient le fruit le plus rentable. En 1875, elle est sacrée fruit fétiche de la fête locale &mdash; la Ducasse aux Cerises de Biercée.</p>
           </div>
         </div>
       </div>
@@ -886,7 +912,7 @@
           <img src="images/chapitre-1976.jpg" alt="Confrerie 1976" class="timeline-photo" loading="lazy">
           <div class="timeline-body">
             <div class="timeline-year">14 juillet 1975 &mdash; La Fondation</div>
-            <p class="timeline-text">Pour le centenaire de la Ducasse, la Confrerie du Taste-Cerises est constituee sous le chapiteau. Georges Pire, maitre distillateur, cree La Flambee pour l'occasion.</p>
+            <p class="timeline-text">Pour le centenaire de la Ducasse, la Confrérie du Taste-Cerises est constituée sous le chapiteau. Georges Pire, maître distillateur, crée La Flambée pour l'occasion.</p>
           </div>
         </div>
       </div>
@@ -896,7 +922,7 @@
           <img src="images/photo-ceremonie.jpg" alt="Chapitre 1977" class="timeline-photo" loading="lazy">
           <div class="timeline-body">
             <div class="timeline-year">1977 &mdash; La Reconnaissance</div>
-            <p class="timeline-text">Les statuts sont adoptes le 3 juin en assemblee generale. La Confrerie est reconnue lors de la 101e Ducasse. Toges et chapeaux sont dessines par Roger Leveque.</p>
+            <p class="timeline-text">Les statuts sont adoptés le 3 juin en assemblée générale. La Confrérie est reconnue lors de la 101e Ducasse. Toges et chapeaux sont dessinés par Roger Lévêque.</p>
           </div>
         </div>
       </div>
@@ -906,7 +932,7 @@
           <img src="images/photo-presse.jpg" alt="Confrerie aujourd'hui" class="timeline-photo" loading="lazy">
           <div class="timeline-body">
             <div class="timeline-year">Aujourd'hui &mdash; La Continuite</div>
-            <p class="timeline-text">Sous la conduite du Grand-Maitre Nicolas Charles-Pirlot, la Confrerie perpeTue sa mission : defendre et promouvoir les traditions, le folklore et la gastronomie du terroir de Biercee.</p>
+            <p class="timeline-text">Sous la conduite du Grand-Maître Nicolas Charles-Pirlot, la Confrérie perpétue sa mission : défendre et promouvoir les traditions, le folklore et la gastronomie du terroir de Biercée.</p>
           </div>
         </div>
       </div>
@@ -924,31 +950,31 @@
   <section id="terroir">
     <div class="section-header fade-up">
       <p class="section-tag">Le Terroir</p>
-      <h2 class="section-title">Nos Produits Defendus</h2>
+      <h2 class="section-title">Nos Produits Défendus</h2>
       <div class="section-divider"></div>
     </div>
     <div class="products-grid">
       <div class="product-card fade-up">
         <img src="images/armoiries.jpg" alt="La Flambee" class="product-img">
         <div class="product-body">
-          <h3>La Flambee</h3>
-          <p>Delicieuse harmonie d'eau-de-vie de cerise et de cerises entieres, elaboree par la Distillerie de Biercee. Se deguste fraiche ou chaude, dans un petit verre a pied.</p>
+          <h3>La Flambée</h3>
+          <p>Délicieuse harmonie d'eau-de-vie de cerise et de cerises entières, élaborée par la Distillerie de Biercée. Se déguste fraîche ou chaude, dans un petit verre à pied.</p>
           <span class="product-badge">33% vol. &middot; Recette artisanale</span>
         </div>
       </div>
       <div class="product-card fade-up">
         <img src="images/tarte.png" alt="La Tarte Geante" class="product-img">
         <div class="product-body">
-          <h3>La Tarte Geante</h3>
-          <p>Confectionnee a la farine d'epeautre et nappee de plus de 12.000 cerises. Un monument culinaire de 130 kg et 1,65 m de diametre, recree chaque annee pour le Chapitre.</p>
+          <h3>La Tarte Géante</h3>
+          <p>Confectionnée à la farine d'épeautre et nappée de plus de 12.000 cerises. Un monument culinaire de 130 kg et 1,65 m de diamètre, recréée chaque année pour le Chapitre.</p>
           <span class="product-badge">130 kg &middot; 12.000 cerises</span>
         </div>
       </div>
       <div class="product-card fade-up">
         <img src="images/blason-photo.jpg" alt="Le Pate a la Flambee" class="product-img">
         <div class="product-body">
-          <h3>Le Pate a la Flambee</h3>
-          <p>Derniere recette validee par le Conseil Noble du Hainaut. Elabore avec le 1er boucher de Belgique 2011, a base de porc, d'echalotes, d'epices et de Flambee.</p>
+          <h3>Le Pâté à la Flambée</h3>
+          <p>Dernière recette validée par le Conseil Noble du Hainaut. Élaboré avec le 1er boucher de Belgique 2011, à base de porc, d'échalotes, d'épices et de Flambée.</p>
           <span class="product-badge">Artisanal &middot; Hainaut</span>
         </div>
       </div>
@@ -967,28 +993,28 @@
         <img src="images/pocket-logo.png" alt="Armoiries" class="symbole-img contain">
         <div class="symbole-body">
           <h3>Les Armoiries</h3>
-          <p>Deux licornes attablees et acculees a deux croissants et deux canons de l'ecu, compose d'un taste-vin rempli de Flambee enflammee.</p>
+          <p>Deux licornes attablées et acculées à deux croissants et deux canons de l'écu, composé d'un taste-vin rempli de Flambée enflammée.</p>
         </div>
       </div>
       <div class="symbole-card fade-up">
         <img src="images/cerises.jpg" alt="La Tarte en preparation" class="symbole-img">
         <div class="symbole-body">
           <h3>La Tarte aux Cerises</h3>
-          <p>Chaque annee, la Confrerie confectionne cette tarte geante de 1,65 m de diametre, nappee de 12.000 cerises a la farine d'epeautre.</p>
+          <p>Chaque année, la Confrérie confectionne cette tarte géante de 1,65 m de diamètre, nappée de 12.000 cerises à la farine d'épeautre.</p>
         </div>
       </div>
       <div class="symbole-card fade-up">
         <img src="images/logo-blason.png" alt="Le Temps des Cerises" class="symbole-img contain">
         <div class="symbole-body">
           <h3>Le Temps des Cerises</h3>
-          <p>Chanson interpretee par le Maitre des Ceremonies lors du Chapitre. Paroles de J.-B. Clement (1866), musique d'A. Renard (1868).</p>
+          <p>Chanson interprétée par le Maître des Cérémonies lors du Chapitre. Paroles de J.-B. Clément (1866), musique d'A. Renard (1868).</p>
         </div>
       </div>
       <div class="symbole-card fade-up">
         <img src="images/photo-membre.jpg" alt="La Distillerie" class="symbole-img">
         <div class="symbole-body">
-          <h3>La Distillerie de Biercee</h3>
-          <p>Fleuron du savoir-faire wallon, elle elabore La Flambee depuis le centenaire de la Ducasse. Un alambic artisanal, une tradition centenaire.</p>
+          <h3>La Distillerie de Biercée</h3>
+          <p>Fleuron du savoir-faire wallon, elle élabore La Flambée depuis le centenaire de la Ducasse. Un alambic artisanal, une tradition centenaire.</p>
         </div>
       </div>
     </div>
@@ -1004,7 +1030,7 @@
     <div class="gallery-grid fade-up">
       <div class="gallery-item large">
         <img src="images/photo-presse.jpg" alt="Chapitre solennel">
-        <div class="gallery-caption">Chapitre solennel a la Distillerie</div>
+        <div class="gallery-caption">Chapitre solennel à la Distillerie</div>
       </div>
       <div class="gallery-item medium">
         <img src="images/chapitre-1976.jpg" alt="Confrerie 1976">
@@ -1012,7 +1038,7 @@
       </div>
       <div class="gallery-item small">
         <img src="images/armoiries.jpg" alt="La Flambee">
-        <div class="gallery-caption">Degustation de La Flambee</div>
+        <div class="gallery-caption">Dégustation de La Flambée</div>
       </div>
       <div class="gallery-item small">
         <img src="images/photo-ceremonie.jpg" alt="Chapitre 1977">
@@ -1020,11 +1046,11 @@
       </div>
       <div class="gallery-item medium">
         <img src="images/cerises.jpg" alt="Preparation de la tarte">
-        <div class="gallery-caption">Confection de la tarte geante</div>
+        <div class="gallery-caption">Confection de la tarte géante</div>
       </div>
       <div class="gallery-item medium">
         <img src="images/tarte.png" alt="La tarte Taste-Cerise">
-        <div class="gallery-caption">La tarte geante &mdash; 130 kg</div>
+        <div class="gallery-caption">La tarte géante &mdash; 130 kg</div>
       </div>
     </div>
   </section>
@@ -1039,7 +1065,7 @@
     <div class="container">
       <div class="map-filters fade-up">
         <button class="map-filter active" data-filter="all">Tout voir</button>
-        <button class="map-filter" data-filter="ceremony">Ceremonies</button>
+        <button class="map-filter" data-filter="ceremony">Cérémonies</button>
         <button class="map-filter" data-filter="product">Produits</button>
         <button class="map-filter" data-filter="heritage">Patrimoine</button>
       </div>
@@ -1055,29 +1081,29 @@
     <div class="chapitre-inner">
       <div class="section-header fade-up">
         <p class="section-tag">Agenda 2027</p>
-        <h2 class="section-title">52e Chapitre Solennel</h2>
+        <h2 class="section-title">53e Chapitre Solennel</h2>
         <div class="section-divider"></div>
       </div>
       <div class="chapitre-date fade-up">Lundi 12 juillet 2027</div>
       <p style="color:rgba(255,255,255,0.7);font-size:1rem;max-width:600px;margin:0.5rem auto 0;" class="fade-up">
-        Le rendez-vous annuel de la Confrerie. Intronisations, cortege, degustation de la tarte geante et agapes a la Grange de la Dime.
+        Le rendez-vous annuel de la Confrérie. Intronisations, cortège, dégustation de la tarte géante et agapes à la Grange de la Dîme.
       </p>
       <div class="chapitre-programme fade-up">
         <div class="programme-item">
-          <div class="programme-time">Matinee</div>
-          <p class="programme-desc">Te Deum en l'eglise Saint-Theodard, au centre de Biercee</p>
+          <div class="programme-time">Matinée</div>
+          <p class="programme-desc">Te Deum en l'église Saint-Théodard, au centre de Biercée</p>
         </div>
         <div class="programme-item">
           <div class="programme-time">Chapitre</div>
-          <p class="programme-desc">Intronisations coutumieres des sympathisants en l'eglise</p>
+          <p class="programme-desc">Intronisations coutumières des sympathisants en l'église</p>
         </div>
         <div class="programme-item">
-          <div class="programme-time">Apero</div>
-          <p class="programme-desc">Degustation de La Flambee, cortege vers le kiosque du Village</p>
+          <div class="programme-time">Apéro</div>
+          <p class="programme-desc">Dégustation de La Flambée, cortège vers le kiosque du Village</p>
         </div>
         <div class="programme-item">
           <div class="programme-time">13h45</div>
-          <p class="programme-desc">Agapes a la Grange de la Dime, Distillerie de Biercee</p>
+          <p class="programme-desc">Agapes à la Grange de la Dîme, Distillerie de Biercée</p>
         </div>
       </div>
       <div class="fade-up" style="margin-top:2rem;">
@@ -1090,18 +1116,18 @@
   <section id="rejoindre">
     <div class="section-header fade-up">
       <p class="section-tag">Devenir Ambassadeur</p>
-      <h2 class="section-title">Rejoignez la Confrerie</h2>
+      <h2 class="section-title">Rejoignez la Confrérie</h2>
       <div class="section-divider"></div>
     </div>
     <div class="join-grid">
       <div class="join-text fade-up">
         <h3>Devenez membre de l'Ordre Royal</h3>
-        <p>La Confrerie accueille tous ceux qui partagent la passion du terroir wallon, du folklore et de la convivialite. Rejoignez une communaute de passionnes qui depuis 1975 perpetuent l'art de vivre de Biercee.</p>
-        <p>En tant que membre, vous participerez aux Chapitres annuels, aux degustations, aux cortèges et aux evenements confraternels partout en Belgique.</p>
+        <p>La Confrérie accueille tous ceux qui partagent la passion du terroir wallon, du folklore et de la convivialité. Rejoignez une communauté de passionnés qui depuis 1975 perpétuent l'art de vivre de Biercée.</p>
+        <p>En tant que membre, vous participerez aux Chapitres annuels, aux dégustations, aux cortèges et aux événements confraternels partout en Belgique.</p>
         <div class="join-stats">
-          <div class="join-stat"><div class="number">51</div><div class="label">Chapitres celebres</div></div>
-          <div class="join-stat"><div class="number">1975</div><div class="label">Annee de fondation</div></div>
-          <div class="join-stat"><div class="number">1,5K</div><div class="label">Abonnes Facebook</div></div>
+          <div class="join-stat"><div class="number">51</div><div class="label">Chapitres célébrés</div></div>
+          <div class="join-stat"><div class="number">1975</div><div class="label">Année de fondation</div></div>
+          <div class="join-stat"><div class="number">1,5K</div><div class="label">Abonnés Facebook</div></div>
         </div>
       </div>
       <form class="join-form fade-up" id="joinForm">
@@ -1126,8 +1152,8 @@
         </div>
         <div class="form-success" id="formSuccess">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <h4>Candidature envoyee !</h4>
-          <p>Merci pour votre interet. La Confrerie vous recontactera prochainement pour votre intronisation.</p>
+          <h4>Candidature envoyée !</h4>
+          <p>Merci pour votre intérêt. La Confrérie vous recontactera prochainement pour votre intronisation.</p>
         </div>
       </form>
     </div>
@@ -1139,9 +1165,9 @@
       <div class="footer-brand">
         <div class="footer-logo-wrap">
           <img src="images/pocket-logo.png" alt="Blason">
-          <span class="footer-logo-text">Taste-Cerises de Biercee</span>
+          <span class="footer-logo-text">Taste-Cerises de Biercée</span>
         </div>
-        <p>&laquo; Defendre et promouvoir les traditions, le folklore et la gastronomie de la region et de notre terroir. &raquo;</p>
+        <p>&laquo; Défendre et promouvoir les traditions, le folklore et la gastronomie de la région et de notre terroir. &raquo;</p>
       </div>
       <div class="footer-col">
         <h4>L'Ordre</h4>
@@ -1154,19 +1180,19 @@
         <h4>Pratique</h4>
         <a href="#carte">La Carte</a>
         <a href="#chapitre">Le Chapitre</a>
-        <a href="#rejoindre">Adhesion</a>
+        <a href="#rejoindre">Adhésion</a>
         <a href="https://www.facebook.com/Confrerie.Taste.Cerises" target="_blank" rel="noopener">Facebook</a>
       </div>
       <div class="footer-col">
         <h4>Legal</h4>
-        <a href="#" onclick="openLegal('mentions');return false;">Mentions Legales</a>
-        <a href="#" onclick="openLegal('image');return false;">Droit a l'Image</a>
-        <a href="#" onclick="openLegal('vie-privee');return false;">Vie Privee</a>
+        <a href="#" onclick="openLegal('mentions');return false;">Mentions Légales</a>
+        <a href="#" onclick="openLegal('image');return false;">Droit à l'Image</a>
+        <a href="#" onclick="openLegal('vie-privee');return false;">Vie Privée</a>
         <a href="#" onclick="openLegal('alcools');return false;">Charte Alcools</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; Confrerie du Taste-Cerises de Biercee &mdash; 1975 / 2027</span>
+      <span>&copy; Confrérie du Taste-Cerises de Biercée &mdash; 1975 / 2027</span>
       <div class="social-links">
         <a href="https://www.facebook.com/Confrerie.Taste.Cerises" target="_blank" rel="noopener" aria-label="Facebook">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -1174,6 +1200,9 @@
       </div>
     </div>
   </footer>
+
+  <!-- ═══ FALLING CHERRIES ═══ -->
+  <div class="cherry-container" id="cherryContainer" aria-hidden="true"></div>
 
   <!-- ═══ BACK TO TOP ═══ -->
   <button class="back-to-top" id="backToTop" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">
@@ -1185,33 +1214,33 @@
     <div class="modal">
       <div class="modal-head">
         <div>
-          <div class="modal-head-title" id="modalTitle">Informations Legales</div>
-          <div class="modal-head-sub">Ordre Royal de la Confrerie du Taste-Cerises de Biercee</div>
+          <div class="modal-head-title" id="modalTitle">Informations Légales</div>
+          <div class="modal-head-sub">Ordre Royal de la Confrérie du Taste-Cerises de Biercée</div>
         </div>
         <button class="modal-close" onclick="closeLegal()" aria-label="Fermer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="modal-tabs" role="tablist">
-        <button class="modal-tab active" role="tab" data-panel="mentions" onclick="switchTab(this)">Mentions Legales</button>
-        <button class="modal-tab" role="tab" data-panel="image" onclick="switchTab(this)">Droit a l'Image</button>
-        <button class="modal-tab" role="tab" data-panel="vie-privee" onclick="switchTab(this)">Vie Privee</button>
+        <button class="modal-tab active" role="tab" data-panel="mentions" onclick="switchTab(this)">Mentions Légales</button>
+        <button class="modal-tab" role="tab" data-panel="image" onclick="switchTab(this)">Droit à l'Image</button>
+        <button class="modal-tab" role="tab" data-panel="vie-privee" onclick="switchTab(this)">Vie Privée</button>
         <button class="modal-tab" role="tab" data-panel="alcools" onclick="switchTab(this)">Charte Alcools</button>
       </div>
       <div class="modal-body">
 
         <!-- Mentions Legales -->
         <div class="modal-panel active" id="panel-mentions">
-          <h3>Editeur du site</h3>
-          <p><strong>Ordre Royal de la Confrerie du Taste-Cerises de Biercee ASBL</strong><br>
-          Siege social : Biercee, Thuin, Hainaut — Belgique<br>
-          Fondee le 14 juillet 1975</p>
+          <h3>Éditeur du site</h3>
+          <p><strong>Ordre Royal de la Confrérie du Taste-Cerises de Biercée ASBL</strong><br>
+          Siège social : Biercée, Thuin, Hainaut — Belgique<br>
+          Fondée le 14 juillet 1975</p>
           <h3>Responsable de publication</h3>
-          <p>Grand-Maitre de la Confrerie. Toute demande peut etre adressee via la page Facebook officielle de la Confrerie.</p>
-          <h3>Hebergement</h3>
-          <p>Ce site est un site statique a but non commercial, heberge a titre associatif. Il ne collecte pas de donnees commerciales.</p>
-          <h3>Propriete intellectuelle</h3>
-          <p>L'ensemble des contenus (textes, images, blason, logo) est la propriete exclusive de la Confrerie du Taste-Cerises de Biercee. Toute reproduction sans autorisation ecrite est interdite.</p>
+          <p>Grand-Maître de la Confrérie. Toute demande peut être adressée via la page Facebook officielle de la Confrérie.</p>
+          <h3>Hébergement</h3>
+          <p>Ce site est un site statique à but non commercial, hébergé à titre associatif. Il ne collecte pas de données commerciales.</p>
+          <h3>Propriété intellectuelle</h3>
+          <p>L'ensemble des contenus (textes, images, blason, logo) est la propriété exclusive de la Confrérie du Taste-Cerises de Biercée. Toute reproduction sans autorisation écrite est interdite.</p>
           <a href="https://www.facebook.com/Confrerie.Taste.Cerises/" target="_blank" rel="noopener" class="modal-fb-link">
             <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             Nous contacter sur Facebook
@@ -1220,14 +1249,14 @@
 
         <!-- Droit a l'Image -->
         <div class="modal-panel" id="panel-image">
-          <h3>Photographies publiees sur ce site</h3>
-          <p>Les photographies presentees sur ce site sont la propriete de la Confrerie du Taste-Cerises de Biercee ou sont utilisees avec l'autorisation expresse de leurs auteurs (Distillerie de Biercee, membres de la Confrerie).</p>
+          <h3>Photographies publiées sur ce site</h3>
+          <p>Les photographies présentées sur ce site sont la propriété de la Confrérie du Taste-Cerises de Biercée ou sont utilisées avec l'autorisation expresse de leurs auteurs (Distillerie de Biercée, membres de la Confrérie).</p>
           <h3>Consentement des membres</h3>
-          <p>Tout membre intronise lors d'un Chapitre consent tacitement a etre photographie dans le cadre des evenements officiels de la Confrerie. Ces images peuvent etre publiees sur ce site, sur la page Facebook ou dans tout support de communication de l'ASBL.</p>
+          <p>Tout membre intronisé lors d'un Chapitre consent tacitement à être photographié dans le cadre des événements officiels de la Confrérie. Ces images peuvent être publiées sur ce site, sur la page Facebook ou dans tout support de communication de l'ASBL.</p>
           <h3>Demande de retrait</h3>
-          <p>Si vous souhaitez qu'une photographie vous representant soit retiree de ce site, adressez votre demande motivee via la page Facebook de la Confrerie. Votre demande sera traitee dans les meilleurs delais.</p>
+          <p>Si vous souhaitez qu'une photographie vous représentant soit retirée de ce site, adressez votre demande motivée via la page Facebook de la Confrérie. Votre demande sera traitée dans les meilleurs délais.</p>
           <h3>Utilisation par des tiers</h3>
-          <p>Toute utilisation, reproduction ou diffusion des photographies publiees sur ce site sans autorisation ecrite de la Confrerie est strictement interdite.</p>
+          <p>Toute utilisation, reproduction ou diffusion des photographies publiées sur ce site sans autorisation écrite de la Confrérie est strictement interdite.</p>
           <a href="https://www.facebook.com/Confrerie.Taste.Cerises/" target="_blank" rel="noopener" class="modal-fb-link">
             <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             Demander le retrait d'une image
@@ -1236,18 +1265,18 @@
 
         <!-- Vie Privee -->
         <div class="modal-panel" id="panel-vie-privee">
-          <h3>Protection des donnees personnelles (RGPD)</h3>
-          <p>La Confrerie du Taste-Cerises de Biercee s'engage a proteger la vie privee de ses visiteurs, conformement au Reglement General sur la Protection des Donnees (RGPD — UE 2016/679) et a la loi belge du 30 juillet 2018.</p>
-          <h3>Donnees collectees</h3>
-          <p>Le formulaire de candidature collecte les donnees suivantes : nom, adresse email, numero de telephone et message de motivation. Ces donnees sont utilisees exclusivement pour traiter votre demande d'adhesion a la Confrerie.</p>
+          <h3>Protection des données personnelles (RGPD)</h3>
+          <p>La Confrérie du Taste-Cerises de Biercée s'engage à protéger la vie privée de ses visiteurs, conformément au Règlement Général sur la Protection des Données (RGPD — UE 2016/679) et à la loi belge du 30 juillet 2018.</p>
+          <h3>Données collectées</h3>
+          <p>Le formulaire de candidature collecte les données suivantes : nom, adresse email, numéro de téléphone et message de motivation. Ces données sont utilisées exclusivement pour traiter votre demande d'adhésion à la Confrérie.</p>
           <h3>Conservation et tiers</h3>
           <ul>
-            <li>Aucune donnee n'est vendue ni cedee a des tiers a des fins commerciales.</li>
+            <li>Aucune donnée n'est vendue ni cédée à des tiers à des fins commerciales.</li>
             <li>Ce site n'utilise pas de cookies de suivi ni de technologies d'analyse comportementale.</li>
-            <li>Les donnees des candidats sont conservees le temps du traitement de leur dossier.</li>
+            <li>Les données des candidats sont conservées le temps du traitement de leur dossier.</li>
           </ul>
           <h3>Vos droits</h3>
-          <p>Conformement au RGPD, vous disposez d'un droit d'acces, de rectification et de suppression de vos donnees. Pour exercer ces droits, contactez la Confrerie via sa page Facebook officielle.</p>
+          <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour exercer ces droits, contactez la Confrérie via sa page Facebook officielle.</p>
           <a href="https://www.facebook.com/Confrerie.Taste.Cerises/" target="_blank" rel="noopener" class="modal-fb-link">
             <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             Exercer vos droits RGPD
@@ -1256,19 +1285,19 @@
 
         <!-- Charte Alcools -->
         <div class="modal-panel" id="panel-alcools">
-          <h3>La Flambee — Responsabilite et Degustation</h3>
-          <p>La Confrerie du Taste-Cerises de Biercee defend et promeut <strong>La Flambee</strong>, eau-de-vie de cerises elaboree artisanalement par la Distillerie de Biercee, titrant environ 33 % vol. d'alcool.</p>
+          <h3>La Flambée — Responsabilité et Dégustation</h3>
+          <p>La Confrérie du Taste-Cerises de Biercée défend et promeut <strong>La Flambée</strong>, eau-de-vie de cerises élaborée artisanalement par la Distillerie de Biercée, titrant environ 33 % vol. d'alcool.</p>
           <h3>Consommation responsable</h3>
           <ul>
-            <li>La Confrerie promeut exclusivement la <strong>degustation moderee et responsable</strong> de La Flambee.</li>
-            <li>La Flambee est degustee lors des Chapitres dans un esprit de convivialite et de decouverte du patrimoine wallon, jamais dans un esprit d'ivresse.</li>
-            <li>Des alternatives sans alcool sont toujours proposees lors des evenements de la Confrerie.</li>
+            <li>La Confrérie promeut exclusivement la <strong>dégustation modérée et responsable</strong> de La Flambée.</li>
+            <li>La Flambée est dégustée lors des Chapitres dans un esprit de convivialité et de découverte du patrimoine wallon, jamais dans un esprit d'ivresse.</li>
+            <li>Des alternatives sans alcool sont toujours proposées lors des événements de la Confrérie.</li>
           </ul>
-          <h3>Legislation belge</h3>
-          <p>Conformement a la loi belge, la vente et la promotion de boissons alcoolisees aux personnes mineures (moins de 18 ans) sont strictement interdites. En consultant ce site, vous certifiez etre majeur(e) dans votre pays de residence.</p>
-          <h3>Avertissement sante</h3>
+          <h3>Législation belge</h3>
+          <p>Conformément à la loi belge, la vente et la promotion de boissons alcoolisées aux personnes mineures (moins de 18 ans) sont strictement interdites. En consultant ce site, vous certifiez être majeur(e) dans votre pays de résidence.</p>
+          <h3>Avertissement santé</h3>
           <div class="modal-alcool-warning">
-            L'abus d'alcool est dangereux pour la sante. A consommer avec moderation. La Confrerie encourage une approche patrimoniale et culturelle de La Flambee, dans le respect de chacun.
+            L'abus d'alcool est dangereux pour la santé. À consommer avec modération. La Confrérie encourage une approche patrimoniale et culturelle de La Flambée, dans le respect de chacun.
           </div>
           <a href="https://www.facebook.com/Confrerie.Taste.Cerises/" target="_blank" rel="noopener" class="modal-fb-link" style="margin-top:1.5rem;">
             <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -1347,8 +1376,8 @@
 
     const markers = [
       { lat: 50.3133, lng: 4.3050, cat: 'ceremony', title: 'Eglise Saint-Theodard', desc: 'Lieu du Te Deum et du Chapitre annuel' },
-      { lat: 50.3240, lng: 4.2760, cat: 'product',  title: 'Distillerie de Biercee', desc: 'Berceau de La Flambee. Grange de la Dime pour les Agapes.' },
-      { lat: 50.3140, lng: 4.3070, cat: 'ceremony', title: 'Kiosque du Village', desc: 'Arrivee du cortege et apero de la Jeunesse' },
+      { lat: 50.3240, lng: 4.2760, cat: 'product',  title: 'Distillerie de Biercée', desc: 'Berceau de La Flambée. Grange de la Dîme pour les Agapes.' },
+      { lat: 50.3140, lng: 4.3070, cat: 'ceremony', title: 'Kiosque du Village', desc: 'Arrivée du cortège et apéro de la Jeunesse' },
       { lat: 50.3100, lng: 4.3020, cat: 'heritage', title: 'Biercee Village', desc: 'Berceau de la culture cerisicole depuis 1850' },
     ];
 
@@ -1401,6 +1430,26 @@
       if (e.target === this) closeLegal();
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
+
+    // ── Falling cherries on scroll ──
+    const cherryBox = document.getElementById('cherryContainer');
+    let lastCherryY = 0;
+    let cherryTimer = 0;
+    const cherryEmojis = ['🍒', '🍒', '🍒', '🫐'];
+    window.addEventListener('scroll', () => {
+      const delta = Math.abs(window.scrollY - lastCherryY);
+      lastCherryY = window.scrollY;
+      if (delta < 15 || Date.now() - cherryTimer < 180) return;
+      cherryTimer = Date.now();
+      const el = document.createElement('span');
+      el.className = 'cherry-particle';
+      el.textContent = cherryEmojis[Math.floor(Math.random() * cherryEmojis.length)];
+      el.style.left = (5 + Math.random() * 90) + '%';
+      el.style.fontSize = (0.8 + Math.random() * 0.6) + 'rem';
+      el.style.animationDuration = (3 + Math.random() * 3) + 's';
+      cherryBox.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    });
   </script>
 </body>
 </html>
