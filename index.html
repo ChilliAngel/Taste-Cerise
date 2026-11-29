@@ -269,6 +269,11 @@
     }
     .container { max-width: 1200px; margin: 0 auto; }
 
+    /* ── TIMELINE SLIDE ANIMATIONS ── */
+    .slide-from-left { opacity: 0; transform: translateX(-80px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .slide-from-right { opacity: 0; transform: translateX(80px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .slide-from-left.visible, .slide-from-right.visible { opacity: 1; transform: translateX(0); }
+
     /* ── CHERRY SIDE DECORATIONS ── */
     .cherry-deco { position: absolute; font-size: 1.8rem; opacity: 0; transition: opacity 0.6s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; z-index: 0; filter: drop-shadow(0 2px 6px rgba(139,0,0,0.15)); }
     .cherry-deco--left { left: -10px; transform: translateX(-60px) rotate(-15deg); }
@@ -601,6 +606,12 @@
     .form-group input:focus, .form-group textarea:focus { border-color: var(--or); }
     .form-group textarea { min-height: 100px; resize: vertical; }
     .join-form .btn { width: 100%; justify-content: center; }
+
+    /* ── PARTENAIRES ── */
+    .partenaire-card { display:flex;flex-direction:column;align-items:center;gap:0.75rem;text-decoration:none;color:var(--text-light);font-size:0.8rem;font-weight:500;transition:all 0.4s;padding:1.25rem 1rem;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.05);width:180px;text-align:center; }
+    .partenaire-card:hover { transform:translateY(-6px);box-shadow:0 8px 30px rgba(0,0,0,0.1); }
+    .partenaire-logo { width:120px;height:80px;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden; }
+    .partenaire-logo img { object-fit:contain; }
 
     /* ── FOOTER ── */
     footer { background: var(--noir); color: rgba(255,255,255,0.65); padding: 4rem 2rem 2rem; }
@@ -1034,7 +1045,7 @@
       <div class="section-divider"></div>
     </div>
     <div class="timeline">
-      <div class="timeline-item fade-up">
+      <div class="timeline-item slide-from-left">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <img src="images/logo-blason.png" alt="Cerises de Biercee" class="timeline-photo" style="object-fit:contain;background:#faf7f0;padding:1rem;" loading="lazy">
@@ -1044,7 +1055,7 @@
           </div>
         </div>
       </div>
-      <div class="timeline-item fade-up">
+      <div class="timeline-item slide-from-right">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <img src="images/chapitre-1976.jpg" alt="Confrerie 1976" class="timeline-photo" loading="lazy">
@@ -1054,7 +1065,7 @@
           </div>
         </div>
       </div>
-      <div class="timeline-item fade-up">
+      <div class="timeline-item slide-from-left">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <img src="images/photo-ceremonie.jpg" alt="Chapitre 1977" class="timeline-photo" loading="lazy">
@@ -1064,13 +1075,13 @@
           </div>
         </div>
       </div>
-      <div class="timeline-item fade-up">
+      <div class="timeline-item slide-from-right">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
-          <img src="images/photo-presse.jpg" alt="Confrerie aujourd'hui" class="timeline-photo" loading="lazy">
+          <img src="images/ceremonie.webp" alt="Cérémonie Confrérie" class="timeline-photo" loading="lazy">
           <div class="timeline-body">
-            <div class="timeline-year">Aujourd'hui &mdash; La Continuite</div>
-            <p class="timeline-text">Sous la conduite du Grand-Maître Nicolas Charles-Pirlot, la Confrérie perpétue sa mission : défendre et promouvoir les traditions, le folklore et la gastronomie du terroir de Biercée.</p>
+            <div class="timeline-year">Aujourd'hui &mdash; La Continuité</div>
+            <p class="timeline-text">Sous la conduite du Grand-Maître Nicolas Charles-Pirlot, la Confrérie perpétue sa mission : défendre et promouvoir les traditions, le folklore et la gastronomie du terroir de Biercée. Chaque année, le Chapitre Solennel rassemble les membres et les Confréries invitées dans un esprit de convivialité.</p>
           </div>
         </div>
       </div>
@@ -1093,7 +1104,7 @@
     </div>
     <div class="products-grid fade-up-stagger">
       <div class="product-card">
-        <img src="images/armoiries.jpg" alt="La Flambee" class="product-img">
+        <img src="images/pot-cerises.png" alt="La Flambée" class="product-img">
         <div class="product-body">
           <h3>La Flambée</h3>
           <p>Délicieuse harmonie d'eau-de-vie de cerise et de cerises entières, élaborée par la Distillerie de Biercée. Se déguste fraîche ou chaude, dans un petit verre à pied.</p>
@@ -1310,7 +1321,7 @@
         <div class="section-divider"></div>
       </div>
       <div class="fade-up" style="margin-top:2rem;display:flex;justify-content:center;">
-        <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2F285852181748524&tabs=timeline&width=500&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true" width="500" height="500" style="border:none;overflow:hidden;border-radius:12px;max-width:100%;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
+        <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2F285852181748524&tabs=timeline&width=800&height=600&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true" width="800" height="600" style="border:none;overflow:hidden;border-radius:12px;max-width:100%;width:100%;max-width:800px;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
       </div>
     </div>
   </section>
@@ -1323,26 +1334,26 @@
         <h2 class="section-title">Nos Partenaires</h2>
         <div class="section-divider"></div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2.5rem 3rem;margin-top:2rem;" class="fade-up">
-        <a href="http://www.distilleriedebiercee.be/legal/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;text-decoration:none;color:var(--text-light);font-size:0.78rem;font-weight:500;transition:all 0.3s;opacity:0.75;padding:1rem;" onmouseover="this.style.opacity='1';this.style.transform='translateY(-4px)'" onmouseout="this.style.opacity='0.75';this.style.transform='translateY(0)'">
-          <div style="width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.08);font-size:2rem;">🏭</div>
-          Distillerie de Biercée
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:2rem;margin-top:2rem;" class="fade-up">
+        <a href="http://www.distilleriedebiercee.be/legal/" target="_blank" rel="noopener" class="partenaire-card">
+          <div class="partenaire-logo" style="background:#1a1a1a;"><img src="images/distillerie-biercee-logo.png" alt="Distillerie de Biercée" style="max-height:60px;width:auto;"></div>
+          <span>Distillerie de Biercée</span>
         </a>
-        <a href="http://visitthudinie.be/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;text-decoration:none;color:var(--text-light);font-size:0.78rem;font-weight:500;transition:all 0.3s;opacity:0.75;padding:1rem;" onmouseover="this.style.opacity='1';this.style.transform='translateY(-4px)'" onmouseout="this.style.opacity='0.75';this.style.transform='translateY(0)'">
-          <div style="width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.08);font-size:2rem;">🏞️</div>
-          Visit Thudinie
+        <a href="http://visitthudinie.be/" target="_blank" rel="noopener" class="partenaire-card">
+          <div class="partenaire-logo"><img src="images/visit-thudinie-logo.jpg" alt="Visit Thudinie" style="max-height:60px;width:auto;"></div>
+          <span>Visit Thudinie</span>
         </a>
-        <a href="http://www.thuin.be/Decouvrir/le-tourisme/copy_of_office-du-tourisme" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;text-decoration:none;color:var(--text-light);font-size:0.78rem;font-weight:500;transition:all 0.3s;opacity:0.75;padding:1rem;" onmouseover="this.style.opacity='1';this.style.transform='translateY(-4px)'" onmouseout="this.style.opacity='0.75';this.style.transform='translateY(0)'">
-          <div style="width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.08);font-size:2rem;">🏛️</div>
-          Office du Tourisme Thuin
+        <a href="http://www.thuin.be/Decouvrir/le-tourisme/copy_of_office-du-tourisme" target="_blank" rel="noopener" class="partenaire-card">
+          <div class="partenaire-logo"><img src="images/office-tourisme-thuin.jpg" alt="Office du Tourisme Thuin" style="max-height:60px;width:auto;"></div>
+          <span>Office du Tourisme Thuin</span>
         </a>
-        <a href="http://www.confreries.be/CNH/index.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;text-decoration:none;color:var(--text-light);font-size:0.78rem;font-weight:500;transition:all 0.3s;opacity:0.75;padding:1rem;" onmouseover="this.style.opacity='1';this.style.transform='translateY(-4px)'" onmouseout="this.style.opacity='0.75';this.style.transform='translateY(0)'">
-          <div style="width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.08);font-size:2rem;">🛡️</div>
-          CNH Province de Hainaut
+        <a href="http://www.confreries.be/CNH/index.html" target="_blank" rel="noopener" class="partenaire-card">
+          <div class="partenaire-logo"><img src="images/logo-cnh.jpg" alt="CNH Province de Hainaut" style="max-height:70px;width:auto;"></div>
+          <span>CNH Province de Hainaut</span>
         </a>
-        <a href="https://traiteur-molle.be/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:0.5rem;text-decoration:none;color:var(--text-light);font-size:0.78rem;font-weight:500;transition:all 0.3s;opacity:0.75;padding:1rem;" onmouseover="this.style.opacity='1';this.style.transform='translateY(-4px)'" onmouseout="this.style.opacity='0.75';this.style.transform='translateY(0)'">
-          <div style="width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.08);font-size:2rem;">🍽️</div>
-          Traiteur Molle
+        <a href="https://traiteur-molle.be/" target="_blank" rel="noopener" class="partenaire-card">
+          <div class="partenaire-logo"><img src="images/molle-logo.jpg" alt="Traiteur Molle" style="max-height:60px;width:auto;"></div>
+          <span>Traiteur Molle</span>
         </a>
       </div>
     </div>
@@ -1550,7 +1561,7 @@
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    document.querySelectorAll('.fade-up, .slide-from-left, .slide-from-right').forEach(el => observer.observe(el));
 
     // ── Leaflet Map ──
     const map = L.map('map', { scrollWheelZoom: false }).setView([50.3133, 4.3050], 13);

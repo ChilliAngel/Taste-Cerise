@@ -100,6 +100,10 @@
       margin-bottom: 1.25rem; padding-bottom: 0.75rem;
       border-bottom: 1px solid rgba(212,175,55,0.3);
     }
+    .cnh-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.25); border-radius: 8px; text-decoration: none; margin-bottom: 1rem; transition: all 0.3s; }
+    .cnh-badge span { font-size: 0.68rem; color: rgba(255,255,255,0.7); font-weight: 500; letter-spacing: 0.02em; }
+    .cnh-badge:hover { background: rgba(212,175,55,0.2); transform: translateY(-1px); }
+    .cnh-mini { height: 32px; width: auto; margin-left: auto; opacity: 0.8; flex-shrink: 0; }
     .conseil-member {
       display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.06); transition: all 0.3s;
@@ -143,6 +147,7 @@
       border: 1px solid rgba(212,175,55,0.2); transition: all 0.3s;
     }
     .medaille-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .medaille-img { height: 48px; width: auto; margin-bottom: 0.75rem; }
     .medaille-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--or); margin-bottom: 0.4rem; }
     .medaille-name { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--griotte); }
 
@@ -308,29 +313,37 @@
       <div class="conseil-grid">
         <div class="conseil-group fade-up">
           <h3>Les Hauts Dignitaires</h3>
+          <a href="https://www.confreries.be/CNH/index.html" target="_blank" rel="noopener" class="cnh-badge">
+            <img src="images/logo-cnh.jpg" alt="CNH" style="height:40px;width:auto;">
+            <span>Conseil Noble des Confréries du Hainaut</span>
+          </a>
           <div class="conseil-member">
             <div>
               <div class="conseil-role">Le Grand-Maître</div>
               <div class="conseil-name">Nicolas CHARLES-PIRLOT</div>
             </div>
+            <img src="images/logo-cnh.jpg" alt="CNH" class="cnh-mini">
           </div>
           <div class="conseil-member">
             <div>
               <div class="conseil-role">Le Grand Chancelier</div>
               <div class="conseil-name">Alain LECHAT</div>
             </div>
+            <img src="images/logo-cnh.jpg" alt="CNH" class="cnh-mini">
           </div>
           <div class="conseil-member">
             <div>
               <div class="conseil-role">Le Grand Argentier</div>
               <div class="conseil-name">Agathe VANDEVELDE</div>
             </div>
+            <img src="images/logo-cnh.jpg" alt="CNH" class="cnh-mini">
           </div>
           <div class="conseil-member">
             <div>
               <div class="conseil-role">Le Maître des Cérémonies</div>
               <div class="conseil-name">Sandrine MAQUET</div>
             </div>
+            <img src="images/logo-cnh.jpg" alt="CNH" class="cnh-mini">
           </div>
         </div>
         <div class="conseil-group fade-up">
@@ -442,24 +455,20 @@
         <h3>🏆 Médaillé·e·s</h3>
         <div class="medailles-grid">
           <div class="medaille-card">
+            <img src="images/medaille-amb-nat.png" alt="Médaille Ambassadeur National" class="medaille-img">
             <div class="medaille-title">Ambassadeur National</div>
             <div class="medaille-name">Nathalie DEBELS</div>
           </div>
           <div class="medaille-card">
+            <img src="images/medaille-amb-inter.png" alt="Médaille Ambassadeur International" class="medaille-img">
             <div class="medaille-title">Ambassadeur International</div>
             <div class="medaille-name">Jonathan AVAUX</div>
           </div>
           <div class="medaille-card">
+            <img src="images/medaille-bourgeon.png" alt="Médaille Le Bourgeon" class="medaille-img">
             <div class="medaille-title">Le Bourgeon</div>
             <div class="medaille-name">Damien VAN BEVER</div>
           </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;">
-          <img src="images/pot-cerises.png" alt="La Flambée – Pot de cerises" style="width:120px;height:auto;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
-          <a href="https://www.confreries.be/CNH/index.html" target="_blank" rel="noopener" class="cnh-link">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            Membre du Conseil Noble Hainaut
-          </a>
         </div>
       </div>
     </div>
