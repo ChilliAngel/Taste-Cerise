@@ -284,7 +284,14 @@
     @media (max-width: 768px) { .cherry-deco { display: none; } }
 
     /* ── HISTOIRE / TIMELINE ── */
-    #histoire { background: var(--creme); position: relative; overflow: hidden; }
+    #histoire { background: var(--creme); position: relative; overflow: hidden; padding-top: 5rem; padding-bottom: 5rem; }
+    #histoire::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(139,0,0,0.03) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(212,175,55,0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
     .timeline {
       position: relative;
       max-width: 940px;
@@ -294,9 +301,10 @@
       content: '';
       position: absolute;
       left: 50%; top: 0; bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--or), var(--griotte));
+      width: 3px;
+      background: linear-gradient(to bottom, var(--or), var(--griotte), var(--or));
       transform: translateX(-50%);
+      border-radius: 2px;
     }
     .timeline-item {
       display: flex;
@@ -1032,12 +1040,14 @@
 
   <!-- ═══ HISTOIRE ═══ -->
   <section id="histoire">
-    <div class="cherry-deco cherry-deco--left" style="top:15%;">🍒</div>
-    <div class="cherry-deco cherry-deco--right" style="top:25%;">🍒</div>
-    <div class="cherry-deco cherry-deco--left" style="top:40%;">🍒</div>
-    <div class="cherry-deco cherry-deco--right" style="top:55%;">🍒</div>
-    <div class="cherry-deco cherry-deco--left" style="top:65%;">🍒</div>
-    <div class="cherry-deco cherry-deco--right" style="top:80%;">🍒</div>
+    <div class="cherry-deco cherry-deco--left" style="top:10%;">🍒</div>
+    <div class="cherry-deco cherry-deco--right" style="top:20%;">🍒</div>
+    <div class="cherry-deco cherry-deco--left" style="top:32%;">🍒</div>
+    <div class="cherry-deco cherry-deco--right" style="top:44%;">🍒</div>
+    <div class="cherry-deco cherry-deco--left" style="top:56%;">🍒</div>
+    <div class="cherry-deco cherry-deco--right" style="top:68%;">🍒</div>
+    <div class="cherry-deco cherry-deco--left" style="top:80%;">🍒</div>
+    <div class="cherry-deco cherry-deco--right" style="top:92%;">🍒</div>
     <div class="section-header fade-up">
       <p class="section-tag">Notre Patrimoine</p>
       <h2 class="section-title">Une Histoire de Passion</h2>
@@ -1078,6 +1088,26 @@
       <div class="timeline-item slide-from-right">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
+          <img src="images/tarte.png" alt="Tarte aux cerises" class="timeline-photo" style="object-fit:contain;background:#faf7f0;padding:0.5rem;" loading="lazy">
+          <div class="timeline-body">
+            <div class="timeline-year">1988 &mdash; Le Titre Royal</div>
+            <p class="timeline-text">Après treize années de dévouement et de rayonnement, la Confrérie obtient le titre d'&laquo;&nbsp;Ordre Royal&nbsp;&raquo;, distinction accordée par le Roi. Elle rejoint ainsi le cercle des confréries les plus prestigieuses de Belgique.</p>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item slide-from-left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <img src="images/photo-chapitre-2.jpg" alt="Chapitre solennel" class="timeline-photo" loading="lazy">
+          <div class="timeline-body">
+            <div class="timeline-year">2000 &mdash; Le Renouveau</div>
+            <p class="timeline-text">Une nouvelle génération de Confrères reprend le flambeau. Les traditions sont préservées tout en s'ouvrant à de nouvelles confréries et de nouveaux partenariats gastronomiques à travers la Wallonie.</p>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item slide-from-right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
           <img src="images/ceremonie.webp" alt="Cérémonie Confrérie" class="timeline-photo" loading="lazy">
           <div class="timeline-body">
             <div class="timeline-year">Aujourd'hui &mdash; La Continuité</div>
@@ -1085,6 +1115,9 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="fade-up" style="text-align:center;margin-top:2.5rem;">
+      <blockquote style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--griotte);font-style:italic;max-width:600px;margin:0 auto;line-height:1.8;opacity:0.85;">&laquo;&nbsp;Héritiers du goût, Gardiens de Biercée&nbsp;&raquo;</blockquote>
     </div>
   </section>
 
@@ -1321,7 +1354,9 @@
         <div class="section-divider"></div>
       </div>
       <div class="fade-up" style="margin-top:2rem;display:flex;justify-content:center;">
-        <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2F285852181748524&tabs=timeline&width=800&height=600&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true" width="800" height="600" style="border:none;overflow:hidden;border-radius:12px;max-width:100%;width:100%;max-width:800px;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
+        <div style="width:100%;max-width:500px;">
+          <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2F285852181748524&tabs=timeline&width=500&height=700&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true" width="500" height="700" style="border:none;overflow:hidden;border-radius:12px;width:100%;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
+        </div>
       </div>
     </div>
   </section>
