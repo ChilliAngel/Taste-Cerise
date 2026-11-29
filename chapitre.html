@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Chapitre — Confrérie du Taste-Cerises de Biercée</title>
+  <meta name="description" content="Programme du 53e Chapitre Solennel de la Confrérie du Taste-Cerises. 12 juillet 2027, Biercée. Te Deum, intronisations, cortège et agapes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --griotte: #8B0000; --griotte-light: #a31515;
+      --or: #D4AF37; --or-light: #e6c555;
+      --creme: #FDFBF7; --creme-dark: #F5F0E8;
+      --vert: #2D5A27; --noir: #1a1a1a;
+      --text: #2c2c2c; --text-light: #666;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--creme); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; transition: all 0.4s ease; background: rgba(253,251,247,0.96); backdrop-filter: blur(12px); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-logo-text { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1rem; color: var(--griotte); letter-spacing: 0.05em; line-height: 1.2; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--or); transition: width 0.3s; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--griotte); }
+    .nav-links a.active { color: var(--griotte); }
+    .nav-links a.active::after { width: 100%; }
+    .nav-cta { background: var(--or) !important; color: var(--noir) !important; padding: 0.5rem 1.25rem; border-radius: 100px; font-weight: 600 !important; font-size: 0.78rem !important; }
+    .nav-cta::after { display: none !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; background: none; border: none; }
+    .hamburger span { width: 24px; height: 2px; background: var(--noir); transition: all 0.3s; display: block; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      min-height: 55vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden;
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(160deg, rgba(100,0,0,0.92) 0%, rgba(60,0,0,0.88) 40%, rgba(10,5,0,0.92) 100%),
+        url('images/photo-presse.jpg') center/cover no-repeat;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+      background: linear-gradient(transparent, var(--creme));
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-hero .section-tag { color: var(--or); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .page-hero h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 1rem; }
+    .page-hero .hero-date {
+      font-family: 'Cinzel', serif; font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--or); font-weight: 700; margin-bottom: 0.75rem;
+    }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,0.7); font-weight: 300; font-style: italic; max-width: 600px; margin: 0 auto; }
+
+    /* ── COUNTDOWN ── */
+    .countdown-inline {
+      display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .cd-unit { text-align: center; }
+    .cd-unit .cd-num { font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 700; color: #fff; display: block; line-height: 1; }
+    .cd-unit .cd-label { font-size: 0.6rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 0.2rem; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--or); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--noir); line-height: 1.2; }
+    .section-divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--griotte), var(--or)); margin: 1.25rem auto 0; border-radius: 2px; }
+
+    /* ── TIMELINE PROGRAMME ── */
+    .programme-tl { position: relative; max-width: 700px; margin: 0 auto; padding-left: 80px; }
+    .programme-tl::before {
+      content: ''; position: absolute; left: 60px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--or), var(--griotte), var(--or));
+    }
+    .prog-item { position: relative; margin-bottom: 2.5rem; padding-left: 2rem; }
+    .prog-item:last-child { margin-bottom: 0; }
+    .prog-time {
+      position: absolute; left: -80px; top: 0; width: 60px; text-align: right;
+      font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 700; color: var(--griotte);
+    }
+    .prog-dot {
+      position: absolute; left: -1.15rem; top: 0.35rem; width: 12px; height: 12px;
+      background: var(--or); border-radius: 50%; border: 2px solid var(--creme);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.2);
+      transition: all 0.3s;
+    }
+    .prog-item:hover .prog-dot { transform: scale(1.4); box-shadow: 0 0 0 6px rgba(212,175,55,0.3); }
+    .prog-card {
+      background: #fff; border-radius: 12px; padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05); border: 1px solid transparent;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .prog-item:hover .prog-card { border-color: rgba(212,175,55,0.3); transform: translateX(4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    .prog-card h3 { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--griotte); margin-bottom: 0.4rem; }
+    .prog-card p { font-size: 0.84rem; line-height: 1.65; color: var(--text-light); }
+
+    /* ── INFOS PRATIQUES ── */
+    #infos { background: var(--noir); color: #fff; }
+    #infos .section-title { color: #fff; }
+    .infos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .info-block { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 2rem; }
+    .info-block h3 { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--or); margin-bottom: 1.25rem; }
+    .info-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.88rem; color: rgba(255,255,255,0.75); }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .info-row strong { color: #fff; }
+
+    /* ── PRODUITS ── */
+    .produits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .produit-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 12px; padding: 1.5rem; text-align: center; transition: all 0.3s;
+    }
+    .produit-card:hover { border-color: var(--or); transform: translateY(-4px); }
+    .produit-nom { font-size: 0.84rem; color: rgba(255,255,255,0.7); margin-bottom: 0.5rem; }
+    .produit-prix { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700; color: var(--or); }
+
+    /* ── VIREMENT ── */
+    .virement-box {
+      margin-top: 2.5rem; padding: 1.5rem 2rem; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(139,0,0,0.08));
+      border: 1px solid rgba(212,175,55,0.25); text-align: center;
+    }
+    .virement-box p { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.7; }
+    .virement-box strong { color: var(--or); }
+    .iban { font-family: 'Cinzel', serif; font-size: 1.1rem; color: #fff; font-weight: 700; letter-spacing: 0.08em; margin-top: 0.5rem; display: block; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--noir); color: rgba(255,255,255,0.65); padding: 4rem 2rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .footer-logo-wrap img { height: 48px; width: auto; background: rgba(255,255,255,0.9); border-radius: 50%; padding: 4px; }
+    .footer-logo-text { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--or); }
+    .footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 300px; font-style: italic; }
+    .footer-col h4 { font-family: 'Cinzel', serif; font-size: 0.88rem; color: #fff; margin-bottom: 1rem; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.84rem; margin-bottom: 0.5rem; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--or); }
+    .footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; }
+
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .cherry-container { position: fixed; inset: 0; pointer-events: none; z-index: 998; overflow: hidden; }
+    .cherry-particle { position: absolute; top: -30px; font-size: 1rem; will-change: transform, opacity; animation: cherry-fall linear forwards; }
+    @keyframes cherry-fall {
+      0% { opacity: 0.75; transform: translateY(0) rotate(0deg) translateX(0); }
+      25% { transform: translateY(25vh) rotate(90deg) translateX(15px); }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(-10px); }
+      75% { transform: translateY(75vh) rotate(270deg) translateX(12px); }
+      100% { opacity: 0; transform: translateY(105vh) rotate(360deg) translateX(-8px); }
+    }
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--griotte); color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(139,0,0,0.35); opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; z-index: 800; }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top svg { width: 18px; height: 18px; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: rgba(253,251,247,0.98); backdrop-filter: blur(20px); justify-content: center; align-items: center; gap: 2rem; z-index: 999; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .infos-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 1.25rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .programme-tl { padding-left: 60px; }
+      .programme-tl::before { left: 40px; }
+      .prog-time { left: -60px; width: 40px; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="images/pocket-logo.png" alt="Blason Confrérie">
+      <span class="nav-logo-text">Taste-Cerises<br><small style="font-size:0.65em;font-weight:400;letter-spacing:0.08em;">de Biercée</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#histoire">L'Ordre</a></li>
+      <li><a href="membres.html">Membres</a></li>
+      <li><a href="index.html#terroir">Terroir</a></li>
+      <li><a href="index.html#galerie">Galerie</a></li>
+      <li><a href="chapitre.html" class="active">Chapitre</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <div class="page-hero">
+    <div class="page-hero-content fade-up">
+      <p class="section-tag">Agenda 2027</p>
+      <h1>53e Chapitre Solennel</h1>
+      <div class="hero-date">Samedi 12 juillet 2027</div>
+      <p>Biercée &mdash; Le rendez-vous annuel de la Confrérie</p>
+      <div class="countdown-inline">
+        <div class="cd-unit"><span class="cd-num" id="cd-d">--</span><span class="cd-label">Jours</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-h">--</span><span class="cd-label">Heures</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">--</span><span class="cd-label">Minutes</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><span class="cd-label">Secondes</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PROGRAMME ═══ -->
+  <section id="programme">
+    <div class="container">
+      <div class="section-header fade-up">
+        <p class="section-tag">Déroulement</p>
+        <h2 class="section-title">Programme de la Journée</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="programme-tl">
+        <div class="prog-item fade-up">
+          <div class="prog-time">08h00</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Accueil &amp; Petit-Déjeuner</h3>
+            <p>Ouverture des portes et petit-déjeuner des Confréries invitées dans la Cour des Écoles (Rue Grignard, 24 à Biercée &mdash; Parking libre).</p>
+          </div>
+        </div>
+        <div class="prog-item fade-up">
+          <div class="prog-time">08h45</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Mise en Habits</h3>
+            <p>Les membres revêtent leurs tenues protocolaires : capes, coiffes, médailles et cordons.</p>
+          </div>
+        </div>
+        <div class="prog-item fade-up">
+          <div class="prog-time">09h00</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Cortège vers l'Église</h3>
+            <p>Départ en cortège accompagné des fifres et tambours des marcheurs de l'Entre-Sambre &amp; Meuse.</p>
+          </div>
+        </div>
+        <div class="prog-item fade-up">
+          <div class="prog-time">09h15</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Te Deum</h3>
+            <p>Célébration en l'église Saint-Théodard avec les Confréries invitées. Interprétation de l'hymne &laquo;&nbsp;Le Temps des Cerises&nbsp;&raquo;.</p>
+          </div>
+        </div>
+        <div class="prog-item fade-up">
+          <div class="prog-time">09h30</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Chapitre Solennel &amp; Intronisations</h3>
+            <p>53e Chapitre Solennel et intronisations coutumières des sympathisants en l'église Saint-Théodard.</p>
+          </div>
+        </div>
+        <div class="prog-item fade-up">
+          <div class="prog-time">11h00</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Apéritif de la Confrérie</h3>
+            <p>Dégustation de La Flambée dans la Cour de l'école à quelques pas de l'église.</p>
+          </div>
+        </div>
+        <div class="prog-item fade-up">
+          <div class="prog-time">11h50</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Cortège &amp; Apéro de la Jeunesse</h3>
+            <p>Départ en cortège vers le kiosque du Village pour le verre payant de la Jeunesse de Biercée.</p>
+          </div>
+        </div>
+        <div class="prog-item fade-up">
+          <div class="prog-time">13h15</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Départ vers la Salle</h3>
+            <p>Transfert vers le lieu du repas de clôture.</p>
+          </div>
+        </div>
+        <div class="prog-item fade-up">
+          <div class="prog-time">13h45</div>
+          <div class="prog-dot"></div>
+          <div class="prog-card">
+            <h3>Agapes de Clôture</h3>
+            <p>Repas avec les Confréries invitées à &laquo;&nbsp;La Grange des Légendes&nbsp;&raquo;, Distillerie de Biercée (Rue de la Roquette, 36 &mdash; 6532 Thuin / Ragnies). Boissons à prix démocratiques et animation musicale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INFOS PRATIQUES ═══ -->
+  <section id="infos">
+    <div class="container">
+      <div class="section-header fade-up">
+        <p class="section-tag">Pratique</p>
+        <h2 class="section-title">Infos &amp; Commandes</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="infos-grid">
+        <div class="info-block fade-up">
+          <h3>📍 Lieux</h3>
+          <div class="info-row"><span class="info-icon">⛪</span><div><strong>Église Saint-Théodard</strong><br>Centre de Biercée</div></div>
+          <div class="info-row"><span class="info-icon">🏫</span><div><strong>Cour des Écoles</strong><br>Rue Grignard, 24 &mdash; Biercée</div></div>
+          <div class="info-row"><span class="info-icon">🏰</span><div><strong>Grange des Légendes</strong><br>Rue de la Roquette, 36 &mdash; Ragnies</div></div>
+          <div class="info-row"><span class="info-icon">🅿️</span><div><strong>Parking libre</strong></div></div>
+        </div>
+        <div class="info-block fade-up">
+          <h3>ℹ️ Réservations</h3>
+          <div class="info-row"><span class="info-icon">👥</span><div>Places limitées à <strong>150 convives</strong></div></div>
+          <div class="info-row"><span class="info-icon">📝</span><div>Inscription via le <strong>Bulletin d'Inscription</strong></div></div>
+          <div class="info-row"><span class="info-icon">💳</span><div>Paiement par <strong>virement bancaire</strong></div></div>
+          <div class="info-row"><span class="info-icon">📅</span><div>Date limite : <strong>30 juin 2027</strong></div></div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--or);text-align:center;margin:3rem 0 1rem;">🍒 Commandes à emporter</h3>
+        <div class="produits-grid">
+          <div class="produit-card fade-up">
+            <div class="produit-nom">Tarte aux cerises (6 pers.)</div>
+            <div class="produit-prix">20 €</div>
+          </div>
+          <div class="produit-card fade-up">
+            <div class="produit-nom">Petit pot de Flambée</div>
+            <div class="produit-prix">25 €</div>
+          </div>
+          <div class="produit-card fade-up">
+            <div class="produit-nom">Grand pot de Flambée</div>
+            <div class="produit-prix">40 €</div>
+          </div>
+          <div class="produit-card fade-up">
+            <div class="produit-nom">Pâté à la Flambée (~325 g)</div>
+            <div class="produit-prix">10 €</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="virement-box fade-up">
+        <p>Paiement par virement au compte :</p>
+        <span class="iban">BE29 7320 6773 6464</span>
+        <p style="margin-top:0.3rem;">BIC : <strong>CREGBEBBNBB</strong></p>
+        <p style="margin-top:0.75rem;font-size:0.82rem;">Seul votre paiement vaudra réservation. Mentionnez votre commande dans la communication.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section style="background:var(--creme-dark);text-align:center;padding:4rem 2rem;">
+    <div class="fade-up">
+      <p style="color:var(--or);font-size:0.72rem;font-weight:600;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:0.75rem;">Des questions ?</p>
+      <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--noir);margin-bottom:1.5rem;">Contactez la Confrérie</h2>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2rem;border-radius:100px;font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;background:var(--griotte);color:#fff;text-decoration:none;transition:all 0.3s;">Nous contacter</a>
+        <a href="https://www.facebook.com/Confrerie.Taste.Cerises" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2rem;border-radius:100px;font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;background:transparent;color:var(--griotte);border:1.5px solid var(--griotte);text-decoration:none;transition:all 0.3s;">Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="images/pocket-logo.png" alt="Blason">
+          <span class="footer-logo-text">Taste-Cerises de Biercée</span>
+        </div>
+        <p>&laquo; Défendre et promouvoir les traditions, le folklore et la gastronomie de la région et de notre terroir. &raquo;</p>
+      </div>
+      <div class="footer-col">
+        <h4>L'Ordre</h4>
+        <a href="index.html#histoire">Notre Histoire</a>
+        <a href="membres.html">Les Membres</a>
+        <a href="index.html#terroir">Le Terroir</a>
+        <a href="index.html#galerie">La Galerie</a>
+      </div>
+      <div class="footer-col">
+        <h4>Pratique</h4>
+        <a href="chapitre.html">Le Chapitre</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#rejoindre">Adhésion</a>
+        <a href="https://www.facebook.com/Confrerie.Taste.Cerises" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <a href="index.html">Mentions Légales</a>
+        <a href="index.html">Droit à l'Image</a>
+        <a href="index.html">Vie Privée</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Confrérie du Taste-Cerises de Biercée &mdash; 1975 / 2027</span>
+    </div>
+  </footer>
+
+  <div class="cherry-container" id="cherryContainer" aria-hidden="true"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script>
+    // Nav
+    document.getElementById('hamburger').addEventListener('click', function() {
+      this.classList.toggle('open');
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('#navLinks a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        document.getElementById('navLinks').classList.remove('open');
+        document.getElementById('hamburger').classList.remove('open');
+      });
+    });
+
+    // Scroll
+    window.addEventListener('scroll', function() {
+      document.getElementById('backToTop').classList.toggle('visible', scrollY > 400);
+    });
+
+    // Countdown
+    var target = new Date('2027-07-12T09:00:00+02:00').getTime();
+    function updateCD() {
+      var diff = target - Date.now();
+      if (diff <= 0) return;
+      document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    updateCD(); setInterval(updateCD, 1000);
+
+    // Fade-in
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(function(el) { obs.observe(el); });
+
+    // Cherries
+    var cherryBox = document.getElementById('cherryContainer');
+    var lastY = 0, timer = 0;
+    var emojis = ['🍒', '🍒', '🍒', '🫐'];
+    window.addEventListener('scroll', function() {
+      var d = Math.abs(scrollY - lastY); lastY = scrollY;
+      if (d < 15 || Date.now() - timer < 180) return;
+      timer = Date.now();
+      var el = document.createElement('span');
+      el.className = 'cherry-particle';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = (5 + Math.random() * 90) + '%';
+      el.style.fontSize = (0.8 + Math.random() * 0.6) + 'rem';
+      el.style.animationDuration = (3 + Math.random() * 3) + 's';
+      cherryBox.appendChild(el);
+      el.addEventListener('animationend', function() { el.remove(); });
+    });
+  </script>
+</body>
+</html>

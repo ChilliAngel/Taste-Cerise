@@ -617,6 +617,126 @@
     .social-links a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.3s; }
     .social-links a:hover { color: var(--or); }
 
+    /* ── SCROLL PROGRESS BAR ── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; z-index: 1100;
+      background: linear-gradient(90deg, var(--griotte), var(--or), var(--griotte));
+      background-size: 200% 100%;
+      animation: progress-shimmer 3s linear infinite;
+      width: 0; transition: width 0.1s linear;
+    }
+    @keyframes progress-shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* ── HERO TEXT ANIMATIONS ── */
+    .hero-content .hero-seal { animation: seal-float 3s ease-in-out infinite, seal-entrance 1.2s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0; }
+    @keyframes seal-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes seal-entrance { 0%{opacity:0;transform:scale(0.6) rotate(-10deg)} 100%{opacity:0.85;transform:scale(1) rotate(0)} }
+
+    .hero-subtitle { animation: subtitle-in 0.9s 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+    @keyframes subtitle-in { 0%{opacity:0;transform:translateY(20px);letter-spacing:0.6em} 100%{opacity:1;transform:translateY(0);letter-spacing:0.3em} }
+
+    .hero h1 { animation: title-in 1s 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+    @keyframes title-in { 0%{opacity:0;transform:translateY(40px)} 100%{opacity:1;transform:translateY(0)} }
+
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(90deg, var(--or), #fff8e1, var(--or-light), var(--or));
+      background-size: 300% 100%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: title-in 1s 0.8s cubic-bezier(0.16,1,0.3,1) both, gold-shimmer 4s 2s ease-in-out infinite;
+    }
+    @keyframes gold-shimmer { 0%,100%{background-position:0 50%} 50%{background-position:100% 50%} }
+
+    .hero-tagline { animation: tagline-in 1s 1s cubic-bezier(0.16,1,0.3,1) both; }
+    @keyframes tagline-in { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
+
+    .hero-actions { animation: actions-in 1s 1.3s cubic-bezier(0.16,1,0.3,1) both; }
+    @keyframes actions-in { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
+
+    .countdown-bar { animation: bar-in 0.8s 1.6s cubic-bezier(0.16,1,0.3,1) both; }
+    @keyframes bar-in { 0%{opacity:0;transform:translateY(100%)} 100%{opacity:1;transform:translateY(0)} }
+
+    /* ── PARALLAX HERO ── */
+    .hero-bg { transition: transform 0.1s linear; will-change: transform; }
+
+    /* ── BUTTON MAGNETIC HOVER ── */
+    .btn { transition: all 0.3s cubic-bezier(0.16,1,0.3,1); position: relative; overflow: hidden; }
+    .btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.2) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .btn:hover::before { opacity: 1; }
+
+    /* ── 3D GALLERY TILT ── */
+    .gallery-item { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); perspective: 800px; }
+    .gallery-item:hover { transform: scale(1.03); z-index: 2; }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.4s; border-radius: 10px;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── COUNTER ANIMATION ── */
+    .join-stat .number { transition: color 0.3s; }
+    .join-stat .number.counting { color: var(--or); }
+
+    /* ── TIMELINE ENHANCED ── */
+    .timeline-dot { transition: all 0.4s cubic-bezier(0.16,1,0.3,1); }
+    .timeline-item:hover .timeline-dot { transform: translateX(-50%) scale(1.5); box-shadow: 0 0 0 6px rgba(212,175,55,0.2); }
+    .timeline-content { transition: all 0.4s cubic-bezier(0.16,1,0.3,1); }
+    .timeline-item:hover .timeline-content { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0,0,0,0.1); }
+
+    /* ── PRODUCT CARD GLOW ── */
+    .product-card { position: relative; }
+    .product-card::after {
+      content: ''; position: absolute; inset: -1px; border-radius: 17px;
+      background: linear-gradient(135deg, var(--or), var(--griotte), var(--or));
+      opacity: 0; transition: opacity 0.4s; z-index: -1;
+    }
+    .product-card:hover::after { opacity: 0.6; }
+
+    /* ── SYMBOLE CARD SHINE ── */
+    .symbole-card { position: relative; overflow: hidden; }
+    .symbole-card::before {
+      content: ''; position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 40%, rgba(212,175,55,0.08) 50%, transparent 60%);
+      transform: rotate(0deg); transition: transform 0.6s; pointer-events: none;
+    }
+    .symbole-card:hover::before { transform: rotate(180deg); }
+
+    /* ── STAGGER CHILDREN ── */
+    .fade-up-stagger > * { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up-stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+    .fade-up-stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up-stagger.visible > *:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up-stagger.visible > *:nth-child(4) { transition-delay: 0.3s; }
+    .fade-up-stagger.visible > *:nth-child(5) { transition-delay: 0.4s; }
+    .fade-up-stagger.visible > *:nth-child(6) { transition-delay: 0.5s; }
+    .fade-up-stagger.visible > * { opacity: 0; transform: translateY(28px); }
+    .fade-up-stagger.visible > * { opacity: 1; transform: translateY(0); }
+
+    /* ── CRI BANNER ENHANCED ── */
+    .cri-text {
+      background: linear-gradient(90deg, var(--griotte), var(--or), var(--griotte));
+      background-size: 200% 100%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: cri-gradient 5s ease-in-out infinite;
+    }
+    @keyframes cri-gradient { 0%,100%{background-position:0 50%} 50%{background-position:100% 50%} }
+    .cri-text span {
+      -webkit-text-fill-color: var(--or);
+    }
+
+    /* ── SECTION DIVIDER GROW ── */
+    .section-divider {
+      width: 0; transition: width 0.8s cubic-bezier(0.16,1,0.3,1) 0.3s;
+    }
+    .fade-up.visible .section-divider,
+    .section-header.visible .section-divider { width: 60px; }
+
     /* ── ANIMATIONS ── */
     .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
@@ -840,6 +960,7 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- ═══ NAVIGATION ═══ -->
   <nav class="nav" id="navbar">
@@ -849,11 +970,11 @@
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#histoire">L'Ordre</a></li>
-      <li><a href="#terroir">Le Terroir</a></li>
+      <li><a href="membres.html">Membres</a></li>
+      <li><a href="#terroir">Terroir</a></li>
       <li><a href="#galerie">Galerie</a></li>
-      <li><a href="#carte">La Carte</a></li>
-      <li><a href="#chapitre">Agenda</a></li>
-      <li><a href="#rejoindre" class="nav-cta">Rejoindre</a></li>
+      <li><a href="chapitre.html">Chapitre</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -953,8 +1074,8 @@
       <h2 class="section-title">Nos Produits Défendus</h2>
       <div class="section-divider"></div>
     </div>
-    <div class="products-grid">
-      <div class="product-card fade-up">
+    <div class="products-grid fade-up-stagger">
+      <div class="product-card">
         <img src="images/armoiries.jpg" alt="La Flambee" class="product-img">
         <div class="product-body">
           <h3>La Flambée</h3>
@@ -962,7 +1083,7 @@
           <span class="product-badge">33% vol. &middot; Recette artisanale</span>
         </div>
       </div>
-      <div class="product-card fade-up">
+      <div class="product-card">
         <img src="images/tarte.png" alt="La Tarte Geante" class="product-img">
         <div class="product-body">
           <h3>La Tarte Géante</h3>
@@ -970,7 +1091,7 @@
           <span class="product-badge">130 kg &middot; 12.000 cerises</span>
         </div>
       </div>
-      <div class="product-card fade-up">
+      <div class="product-card">
         <img src="images/blason-photo.jpg" alt="Le Pate a la Flambee" class="product-img">
         <div class="product-body">
           <h3>Le Pâté à la Flambée</h3>
@@ -988,29 +1109,29 @@
       <h2 class="section-title">Les Symboles de l'Ordre</h2>
       <div class="section-divider"></div>
     </div>
-    <div class="symboles-grid">
-      <div class="symbole-card fade-up">
+    <div class="symboles-grid fade-up-stagger">
+      <div class="symbole-card">
         <img src="images/pocket-logo.png" alt="Armoiries" class="symbole-img contain">
         <div class="symbole-body">
           <h3>Les Armoiries</h3>
           <p>Deux licornes attablées et acculées à deux croissants et deux canons de l'écu, composé d'un taste-vin rempli de Flambée enflammée.</p>
         </div>
       </div>
-      <div class="symbole-card fade-up">
+      <div class="symbole-card">
         <img src="images/cerises.jpg" alt="La Tarte en preparation" class="symbole-img">
         <div class="symbole-body">
           <h3>La Tarte aux Cerises</h3>
           <p>Chaque année, la Confrérie confectionne cette tarte géante de 1,65 m de diamètre, nappée de 12.000 cerises à la farine d'épeautre.</p>
         </div>
       </div>
-      <div class="symbole-card fade-up">
+      <div class="symbole-card">
         <img src="images/logo-blason.png" alt="Le Temps des Cerises" class="symbole-img contain">
         <div class="symbole-body">
           <h3>Le Temps des Cerises</h3>
           <p>Chanson interprétée par le Maître des Cérémonies lors du Chapitre. Paroles de J.-B. Clément (1866), musique d'A. Renard (1868).</p>
         </div>
       </div>
-      <div class="symbole-card fade-up">
+      <div class="symbole-card">
         <img src="images/photo-membre.jpg" alt="La Distillerie" class="symbole-img">
         <div class="symbole-body">
           <h3>La Distillerie de Biercée</h3>
@@ -1088,7 +1209,7 @@
       <p style="color:rgba(255,255,255,0.7);font-size:1rem;max-width:600px;margin:0.5rem auto 0;" class="fade-up">
         Le rendez-vous annuel de la Confrérie. Intronisations, cortège, dégustation de la tarte géante et agapes à la Grange de la Dîme.
       </p>
-      <div class="chapitre-programme fade-up">
+      <div class="chapitre-programme fade-up-stagger">
         <div class="programme-item">
           <div class="programme-time">Matinée</div>
           <p class="programme-desc">Te Deum en l'église Saint-Théodard, au centre de Biercée</p>
@@ -1130,23 +1251,27 @@
           <div class="join-stat"><div class="number">1,5K</div><div class="label">Abonnés Facebook</div></div>
         </div>
       </div>
-      <form class="join-form fade-up" id="joinForm">
+      <form class="join-form fade-up" id="joinForm" action="https://formsubmit.co/taste.cerise.biercee@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle candidature — Confrérie du Taste-Cerises">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="box">
+        <input type="hidden" name="_next" value="https://chilliangel.github.io/Taste-Cerise/">
         <div id="formFields">
           <div class="form-group">
             <label for="f-name">Nom complet</label>
-            <input id="f-name" type="text" placeholder="Votre nom" required>
+            <input id="f-name" name="Nom" type="text" placeholder="Votre nom" required>
           </div>
           <div class="form-group">
             <label for="f-email">Email</label>
-            <input id="f-email" type="email" placeholder="votre@email.be" required>
+            <input id="f-email" name="Email" type="email" placeholder="votre@email.be" required>
           </div>
           <div class="form-group">
-            <label for="f-tel">Telephone</label>
-            <input id="f-tel" type="tel" placeholder="+32 ...">
+            <label for="f-tel">Téléphone</label>
+            <input id="f-tel" name="Téléphone" type="tel" placeholder="+32 ...">
           </div>
           <div class="form-group">
             <label for="f-msg">Motivation</label>
-            <textarea id="f-msg" placeholder="Pourquoi souhaitez-vous rejoindre la Confrerie ?"></textarea>
+            <textarea id="f-msg" name="Motivation" placeholder="Pourquoi souhaitez-vous rejoindre la Confrérie ?"></textarea>
           </div>
           <button type="submit" class="btn btn-griotte">Envoyer ma candidature</button>
         </div>
@@ -1172,14 +1297,14 @@
       <div class="footer-col">
         <h4>L'Ordre</h4>
         <a href="#histoire">Notre Histoire</a>
-        <a href="#symboles">Nos Symboles</a>
+        <a href="membres.html">Les Membres</a>
         <a href="#terroir">Le Terroir</a>
         <a href="#galerie">La Galerie</a>
       </div>
       <div class="footer-col">
         <h4>Pratique</h4>
-        <a href="#carte">La Carte</a>
-        <a href="#chapitre">Le Chapitre</a>
+        <a href="chapitre.html">Le Chapitre</a>
+        <a href="contact.html">Contact</a>
         <a href="#rejoindre">Adhésion</a>
         <a href="https://www.facebook.com/Confrerie.Taste.Cerises" target="_blank" rel="noopener">Facebook</a>
       </div>
@@ -1400,11 +1525,22 @@
       });
     });
 
-    // ── Join form ──
+    // ── Join form (FormSubmit.co) ──
     document.getElementById('joinForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      document.getElementById('formFields').style.display = 'none';
-      document.getElementById('formSuccess').style.display = 'block';
+      var form = this;
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours…';
+      fetch(form.action, { method: 'POST', body: new FormData(form) })
+        .then(function() {
+          document.getElementById('formFields').style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        })
+        .catch(function() {
+          document.getElementById('formFields').style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        });
     });
 
     // ── Legal modal ──
@@ -1430,6 +1566,65 @@
       if (e.target === this) closeLegal();
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
+
+    // ── Scroll progress bar ──
+    const progressBar = document.getElementById('scrollProgress');
+    function updateProgress() {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    // ── Parallax hero ──
+    const heroBg = document.querySelector('.hero-bg');
+    if (heroBg) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY < window.innerHeight) {
+          heroBg.style.transform = 'translateY(' + (window.scrollY * 0.35) + 'px) scale(1.05)';
+        }
+      }, { passive: true });
+    }
+
+    // ── Counter animation ──
+    function animateCounter(el, target) {
+      el.classList.add('counting');
+      var start = 0, duration = 2000, startTime = null;
+      var suffix = el.textContent.replace(/[\d]/g, '').trim();
+      function step(ts) {
+        if (!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+        else el.classList.remove('counting');
+      }
+      requestAnimationFrame(step);
+    }
+    var counterObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          var num = parseInt(e.target.textContent);
+          if (!isNaN(num) && num > 0) animateCounter(e.target, num);
+          counterObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.join-stat .number').forEach(function(el) { counterObs.observe(el); });
+
+    // ── Magnetic button effect ──
+    document.querySelectorAll('.btn').forEach(function(btn) {
+      btn.addEventListener('mousemove', function(e) {
+        var rect = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+        btn.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+      });
+    });
+
+    // ── Stagger observer for grids ──
+    var staggerObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up-stagger').forEach(function(el) { staggerObs.observe(el); });
 
     // ── Falling cherries on scroll ──
     const cherryBox = document.getElementById('cherryContainer');

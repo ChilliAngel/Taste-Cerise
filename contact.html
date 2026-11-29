@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Confrérie du Taste-Cerises de Biercée</title>
+  <meta name="description" content="Contactez la Confrérie du Taste-Cerises de Biercée. Adresse, téléphone, e-mail et formulaire de contact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <style>
+    :root {
+      --griotte: #8B0000; --griotte-light: #a31515;
+      --or: #D4AF37; --or-light: #e6c555;
+      --creme: #FDFBF7; --creme-dark: #F5F0E8;
+      --vert: #2D5A27; --noir: #1a1a1a;
+      --text: #2c2c2c; --text-light: #666;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--creme); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; transition: all 0.4s ease; background: rgba(253,251,247,0.96); backdrop-filter: blur(12px); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-logo-text { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1rem; color: var(--griotte); letter-spacing: 0.05em; line-height: 1.2; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--or); transition: width 0.3s; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--griotte); }
+    .nav-links a.active { color: var(--griotte); }
+    .nav-links a.active::after { width: 100%; }
+    .nav-cta { background: var(--or) !important; color: var(--noir) !important; padding: 0.5rem 1.25rem; border-radius: 100px; font-weight: 600 !important; font-size: 0.78rem !important; }
+    .nav-cta::after { display: none !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; background: none; border: none; }
+    .hamburger span { width: 24px; height: 2px; background: var(--noir); transition: all 0.3s; display: block; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      min-height: 45vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden;
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(160deg, rgba(100,0,0,0.92) 0%, rgba(60,0,0,0.88) 40%, rgba(10,5,0,0.92) 100%),
+        url('images/photo-presse.jpg') center/cover no-repeat;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+      background: linear-gradient(transparent, var(--creme));
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-hero .section-tag { color: var(--or); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .page-hero h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 1rem; }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,0.7); font-weight: 300; font-style: italic; max-width: 600px; margin: 0 auto; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--or); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--noir); line-height: 1.2; }
+    .section-divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--griotte), var(--or)); margin: 1.25rem auto 0; border-radius: 2px; }
+
+    /* ── CONTACT GRID ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-info-block { display: flex; flex-direction: column; gap: 1.5rem; }
+    .c-card {
+      background: #fff; border-radius: 16px; padding: 1.75rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05); border: 1px solid transparent;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .c-card:hover { border-color: rgba(212,175,55,0.3); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    .c-card-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .c-card h3 { font-family: 'Cinzel', serif; font-size: 0.92rem; color: var(--griotte); margin-bottom: 0.5rem; }
+    .c-card p, .c-card a { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; }
+    .c-card a { color: var(--griotte); font-weight: 500; transition: color 0.3s; }
+    .c-card a:hover { color: var(--or); }
+
+    /* ── CONTACT FORM ── */
+    .contact-form-wrap {
+      background: #fff; border-radius: 16px; padding: 2.5rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    }
+    .contact-form-wrap h3 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--griotte); margin-bottom: 0.5rem; }
+    .contact-form-wrap > p { font-size: 0.84rem; color: var(--text-light); margin-bottom: 1.75rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); margin-bottom: 0.4rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 0.85rem 1rem; border: 1.5px solid #e2e0db; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--text);
+      background: var(--creme); transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--or); box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 2.5rem;
+      background: var(--griotte); color: #fff; border: none; border-radius: 100px;
+      font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer;
+      transition: all 0.3s; margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: var(--griotte-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,0,0,0.3); }
+    #formSuccess { display: none; text-align: center; padding: 2rem 1rem; }
+    #formSuccess h3 { font-family: 'Cinzel', serif; color: var(--griotte); margin-bottom: 0.5rem; }
+    #formSuccess p { font-size: 0.88rem; color: var(--text-light); }
+
+    /* ── MAP ── */
+    #mapSection { background: var(--creme-dark); }
+    .map-wrap { border-radius: 16px; overflow: hidden; height: 400px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    #contactMap { height: 100%; width: 100%; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--noir); color: rgba(255,255,255,0.65); padding: 4rem 2rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .footer-logo-wrap img { height: 48px; width: auto; background: rgba(255,255,255,0.9); border-radius: 50%; padding: 4px; }
+    .footer-logo-text { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--or); }
+    .footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 300px; font-style: italic; }
+    .footer-col h4 { font-family: 'Cinzel', serif; font-size: 0.88rem; color: #fff; margin-bottom: 1rem; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.84rem; margin-bottom: 0.5rem; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--or); }
+    .footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; }
+
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .cherry-container { position: fixed; inset: 0; pointer-events: none; z-index: 998; overflow: hidden; }
+    .cherry-particle { position: absolute; top: -30px; font-size: 1rem; will-change: transform, opacity; animation: cherry-fall linear forwards; }
+    @keyframes cherry-fall {
+      0% { opacity: 0.75; transform: translateY(0) rotate(0deg) translateX(0); }
+      25% { transform: translateY(25vh) rotate(90deg) translateX(15px); }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(-10px); }
+      75% { transform: translateY(75vh) rotate(270deg) translateX(12px); }
+      100% { opacity: 0; transform: translateY(105vh) rotate(360deg) translateX(-8px); }
+    }
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--griotte); color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(139,0,0,0.35); opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; z-index: 800; }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top svg { width: 18px; height: 18px; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: rgba(253,251,247,0.98); backdrop-filter: blur(20px); justify-content: center; align-items: center; gap: 2rem; z-index: 999; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 1.25rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="images/pocket-logo.png" alt="Blason Confrérie">
+      <span class="nav-logo-text">Taste-Cerises<br><small style="font-size:0.65em;font-weight:400;letter-spacing:0.08em;">de Biercée</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#histoire">L'Ordre</a></li>
+      <li><a href="membres.html">Membres</a></li>
+      <li><a href="index.html#terroir">Terroir</a></li>
+      <li><a href="index.html#galerie">Galerie</a></li>
+      <li><a href="chapitre.html">Chapitre</a></li>
+      <li><a href="contact.html" class="nav-cta active">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <div class="page-hero">
+    <div class="page-hero-content fade-up">
+      <p class="section-tag">Échangeons</p>
+      <h1>Contactez-nous</h1>
+      <p>Une question, une demande d'adhésion, une réservation ?<br>Nous serons ravis de vous répondre.</p>
+    </div>
+  </div>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- LEFT: INFO -->
+        <div class="contact-info-block">
+          <div class="c-card fade-up">
+            <div class="c-card-icon">👤</div>
+            <h3>Personne de contact</h3>
+            <p>Grand Chancelier<br><strong style="color:var(--noir);">M. Alain LECHAT</strong></p>
+          </div>
+          <div class="c-card fade-up">
+            <div class="c-card-icon">📍</div>
+            <h3>Adresse</h3>
+            <p>41 Chemin Vert<br>6540 LOBBES<br>Belgique</p>
+          </div>
+          <div class="c-card fade-up">
+            <div class="c-card-icon">📞</div>
+            <h3>Téléphone</h3>
+            <p><a href="tel:+32471484677">+32 (0) 471 48 46 77</a></p>
+          </div>
+          <div class="c-card fade-up">
+            <div class="c-card-icon">📧</div>
+            <h3>E-mail</h3>
+            <p>
+              <a href="mailto:taste.cerise.biercee@gmail.com">taste.cerise.biercee@gmail.com</a><br>
+              <a href="mailto:info@taste-cerise.be">info@taste-cerise.be</a>
+            </p>
+          </div>
+          <div class="c-card fade-up">
+            <div class="c-card-icon">📘</div>
+            <h3>Réseaux sociaux</h3>
+            <p><a href="https://www.facebook.com/Confrerie.Taste.Cerises" target="_blank" rel="noopener">Facebook &mdash; Confrérie du Taste-Cerises</a></p>
+          </div>
+        </div>
+
+        <!-- RIGHT: FORM -->
+        <div class="contact-form-wrap fade-up">
+          <h3>Envoyez-nous un message</h3>
+          <p>Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais.</p>
+          <form id="contactForm" action="https://formsubmit.co/taste.cerise.biercee@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nouveau message — Site Taste-Cerises">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="box">
+            <input type="hidden" name="_next" value="https://chilliangel.github.io/Taste-Cerise/contact.html">
+            <div id="formFields">
+              <div class="form-group">
+                <label for="nom">Nom complet</label>
+                <input type="text" id="nom" name="Nom" required placeholder="Votre nom et prénom">
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="Email" required placeholder="votre@email.be">
+              </div>
+              <div class="form-group">
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" name="Téléphone" placeholder="+32 XXX XX XX XX">
+              </div>
+              <div class="form-group">
+                <label for="sujet">Sujet</label>
+                <select id="sujet" name="Sujet">
+                  <option value="Question générale">Question générale</option>
+                  <option value="Demande d'adhésion">Demande d'adhésion</option>
+                  <option value="Réservation Chapitre">Réservation Chapitre</option>
+                  <option value="Commande de produits">Commande de produits</option>
+                  <option value="Presse / Médias">Presse / Médias</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="Message" required placeholder="Votre message…"></textarea>
+              </div>
+              <button type="submit" class="form-submit">Envoyer le message</button>
+            </div>
+            <div id="formSuccess">
+              <div style="font-size:2.5rem;margin-bottom:1rem;">🍒</div>
+              <h3>Message envoyé !</h3>
+              <p>Merci pour votre message. La Confrérie vous répondra dans les plus brefs délais.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MAP ═══ -->
+  <section id="mapSection">
+    <div class="container">
+      <div class="section-header fade-up">
+        <p class="section-tag">Localisation</p>
+        <h2 class="section-title">Nous trouver</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="map-wrap fade-up">
+        <div id="contactMap"></div>
+      </div>
+      <p style="text-align:center;font-size:0.82rem;color:var(--text-light);margin-top:1rem;">41 Chemin Vert, 6540 Lobbes &mdash; Siège du Grand Chancelier</p>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="images/pocket-logo.png" alt="Blason">
+          <span class="footer-logo-text">Taste-Cerises de Biercée</span>
+        </div>
+        <p>&laquo; Défendre et promouvoir les traditions, le folklore et la gastronomie de la région et de notre terroir. &raquo;</p>
+      </div>
+      <div class="footer-col">
+        <h4>L'Ordre</h4>
+        <a href="index.html#histoire">Notre Histoire</a>
+        <a href="membres.html">Les Membres</a>
+        <a href="index.html#terroir">Le Terroir</a>
+        <a href="index.html#galerie">La Galerie</a>
+      </div>
+      <div class="footer-col">
+        <h4>Pratique</h4>
+        <a href="chapitre.html">Le Chapitre</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#rejoindre">Adhésion</a>
+        <a href="https://www.facebook.com/Confrerie.Taste.Cerises" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <a href="index.html">Mentions Légales</a>
+        <a href="index.html">Droit à l'Image</a>
+        <a href="index.html">Vie Privée</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Confrérie du Taste-Cerises de Biercée &mdash; 1975 / 2027</span>
+    </div>
+  </footer>
+
+  <div class="cherry-container" id="cherryContainer" aria-hidden="true"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+    // Nav
+    document.getElementById('hamburger').addEventListener('click', function() {
+      this.classList.toggle('open');
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('#navLinks a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        document.getElementById('navLinks').classList.remove('open');
+        document.getElementById('hamburger').classList.remove('open');
+      });
+    });
+
+    // Scroll
+    window.addEventListener('scroll', function() {
+      document.getElementById('backToTop').classList.toggle('visible', scrollY > 400);
+    });
+
+    // Form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var form = this;
+      var btn = form.querySelector('.form-submit');
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours…';
+      fetch(form.action, { method: 'POST', body: new FormData(form) })
+        .then(function() {
+          document.getElementById('formFields').style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        })
+        .catch(function() {
+          document.getElementById('formFields').style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        });
+    });
+
+    // Map
+    var map = L.map('contactMap').setView([50.3327, 4.2277], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18
+    }).addTo(map);
+    L.marker([50.3327, 4.2277]).addTo(map)
+      .bindPopup('<strong>Confrérie du Taste-Cerises</strong><br>41 Chemin Vert, 6540 Lobbes')
+      .openPopup();
+
+    // Fade-in
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(function(el) { obs.observe(el); });
+
+    // Cherries
+    var cherryBox = document.getElementById('cherryContainer');
+    var lastY = 0, timer = 0;
+    var emojis = ['🍒', '🍒', '🍒', '🫐'];
+    window.addEventListener('scroll', function() {
+      var d = Math.abs(scrollY - lastY); lastY = scrollY;
+      if (d < 15 || Date.now() - timer < 180) return;
+      timer = Date.now();
+      var el = document.createElement('span');
+      el.className = 'cherry-particle';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = (5 + Math.random() * 90) + '%';
+      el.style.fontSize = (0.8 + Math.random() * 0.6) + 'rem';
+      el.style.animationDuration = (3 + Math.random() * 3) + 's';
+      cherryBox.appendChild(el);
+      el.addEventListener('animationend', function() { el.remove(); });
+    });
+  </script>
+</body>
+</html>

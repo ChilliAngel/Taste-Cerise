@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Membres — Confrérie du Taste-Cerises de Biercée</title>
+  <meta name="description" content="Découvrez les membres de l'Ordre Royal de la Confrérie du Taste-Cerises de Biercée : Grand Conseil, Officiers, tenues et traditions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --griotte: #8B0000; --griotte-light: #a31515;
+      --or: #D4AF37; --or-light: #e6c555;
+      --creme: #FDFBF7; --creme-dark: #F5F0E8;
+      --vert: #2D5A27; --noir: #1a1a1a;
+      --text: #2c2c2c; --text-light: #666;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--creme); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; transition: all 0.4s ease; background: rgba(253,251,247,0.96); backdrop-filter: blur(12px); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-logo-text { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1rem; color: var(--griotte); letter-spacing: 0.05em; line-height: 1.2; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--or); transition: width 0.3s; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--griotte); }
+    .nav-links a.active { color: var(--griotte); }
+    .nav-links a.active::after { width: 100%; }
+    .nav-cta { background: var(--or) !important; color: var(--noir) !important; padding: 0.5rem 1.25rem; border-radius: 100px; font-weight: 600 !important; font-size: 0.78rem !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(212,175,55,0.4); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; background: none; border: none; }
+    .hamburger span { width: 24px; height: 2px; background: var(--noir); transition: all 0.3s; display: block; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      min-height: 50vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden;
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(160deg, rgba(100,0,0,0.9) 0%, rgba(50,0,0,0.85) 40%, rgba(10,5,0,0.9) 100%),
+        url('images/photo-ceremonie.jpg') center/cover no-repeat;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+      background: linear-gradient(transparent, var(--creme));
+    }
+    .page-hero-content { position: relative; z-index: 1; }
+    .page-hero .section-tag { color: var(--or); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .page-hero h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 1rem; }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,0.7); font-weight: 300; font-style: italic; max-width: 600px; margin: 0 auto; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--or); margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--noir); line-height: 1.2; }
+    .section-divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--griotte), var(--or)); margin: 1.25rem auto 0; border-radius: 2px; }
+
+    /* ── TENUES ── */
+    .tenues-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+    .tenue-card {
+      background: #fff; border-radius: 16px; padding: 2rem; text-align: center;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05); border: 1px solid transparent;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden;
+    }
+    .tenue-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--griotte), var(--or));
+      transform: scaleX(0); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tenue-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); border-color: rgba(212,175,55,0.3); }
+    .tenue-card:hover::before { transform: scaleX(1); }
+    .tenue-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .tenue-card h3 { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--griotte); margin-bottom: 1rem; }
+    .tenue-card ul { list-style: none; text-align: left; }
+    .tenue-card li { font-size: 0.84rem; line-height: 1.7; color: var(--text-light); padding: 0.3rem 0; padding-left: 1.2rem; position: relative; }
+    .tenue-card li::before { content: '🍒'; position: absolute; left: 0; font-size: 0.7rem; }
+
+    /* ── CONSEIL ── */
+    #conseil { background: var(--noir); color: #fff; }
+    #conseil .section-title { color: #fff; }
+    .conseil-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+    .conseil-group h3 {
+      font-family: 'Cinzel', serif; font-size: 0.88rem; color: var(--or);
+      margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(212,175,55,0.3);
+    }
+    .conseil-member {
+      display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06); transition: all 0.3s;
+    }
+    .conseil-member:last-child { border-bottom: none; }
+    .conseil-member:hover { padding-left: 0.5rem; }
+    .conseil-role { font-size: 0.75rem; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; text-transform: uppercase; }
+    .conseil-name { font-size: 0.92rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+
+    /* ── MEMBRES LIST ── */
+    .membres-section { margin-bottom: 3rem; }
+    .membres-section h3 {
+      font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--griotte);
+      margin-bottom: 1.5rem; padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--or); display: inline-block;
+    }
+    .membres-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.5rem; }
+    .membre-item {
+      padding: 0.75rem 1rem; background: #fff; border-radius: 8px;
+      font-size: 0.88rem; color: var(--text);
+      border-left: 3px solid var(--or); transition: all 0.3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .membre-item:hover { transform: translateX(4px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); border-left-color: var(--griotte); }
+
+    /* ── DISPARUS ── */
+    #disparus { background: var(--creme-dark); }
+    .disparus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem; }
+    .disparu-item { padding: 0.6rem 1rem; font-size: 0.86rem; color: var(--text-light); font-style: italic; border-left: 2px solid rgba(139,0,0,0.2); }
+
+    /* ── MEDAILLES ── */
+    .medailles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .medaille-card {
+      background: #fff; border-radius: 12px; padding: 1.5rem; text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      border: 1px solid rgba(212,175,55,0.2); transition: all 0.3s;
+    }
+    .medaille-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .medaille-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--or); margin-bottom: 0.4rem; }
+    .medaille-name { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--griotte); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--noir); color: rgba(255,255,255,0.65); padding: 4rem 2rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .footer-logo-wrap img { height: 48px; width: auto; background: rgba(255,255,255,0.9); border-radius: 50%; padding: 4px; }
+    .footer-logo-text { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--or); }
+    .footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 300px; font-style: italic; }
+    .footer-col h4 { font-family: 'Cinzel', serif; font-size: 0.88rem; color: #fff; margin-bottom: 1rem; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.84rem; margin-bottom: 0.5rem; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--or); }
+    .footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .stagger-1 { transition-delay: 0.05s; } .stagger-2 { transition-delay: 0.1s; }
+    .stagger-3 { transition-delay: 0.15s; } .stagger-4 { transition-delay: 0.2s; }
+
+    /* ── CHERRY PARTICLES ── */
+    .cherry-container { position: fixed; inset: 0; pointer-events: none; z-index: 998; overflow: hidden; }
+    .cherry-particle { position: absolute; top: -30px; font-size: 1rem; will-change: transform, opacity; animation: cherry-fall linear forwards; }
+    @keyframes cherry-fall {
+      0% { opacity: 0.75; transform: translateY(0) rotate(0deg) translateX(0); }
+      25% { transform: translateY(25vh) rotate(90deg) translateX(15px); }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(-10px); }
+      75% { transform: translateY(75vh) rotate(270deg) translateX(12px); }
+      100% { opacity: 0; transform: translateY(105vh) rotate(360deg) translateX(-8px); }
+    }
+
+    /* ── BACK TO TOP ── */
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--griotte); color: #fff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(139,0,0,0.35); opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s; z-index: 800; }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--griotte-light); }
+    .back-to-top svg { width: 18px; height: 18px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: rgba(253,251,247,0.98); backdrop-filter: blur(20px); justify-content: center; align-items: center; gap: 2rem; z-index: 999; }
+      .nav-links.open a { font-size: 1.1rem; }
+      .hamburger { display: flex; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 1.25rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .conseil-grid { grid-template-columns: 1fr; }
+      .tenues-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="nav" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="images/pocket-logo.png" alt="Blason Confrérie">
+      <span class="nav-logo-text">Taste-Cerises<br><small style="font-size:0.65em;font-weight:400;letter-spacing:0.08em;">de Biercée</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#histoire">L'Ordre</a></li>
+      <li><a href="membres.html" class="active">Membres</a></li>
+      <li><a href="index.html#terroir">Terroir</a></li>
+      <li><a href="index.html#galerie">Galerie</a></li>
+      <li><a href="chapitre.html">Chapitre</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══ PAGE HERO ═══ -->
+  <div class="page-hero">
+    <div class="page-hero-content fade-up">
+      <p class="section-tag">L'Assemblée</p>
+      <h1>Les Membres de l'Ordre</h1>
+      <p>Gardiens des traditions, unis par la passion du terroir de Biercée depuis 1975.</p>
+    </div>
+  </div>
+
+  <!-- ═══ NOS TENUES ═══ -->
+  <section id="tenues">
+    <div class="container">
+      <div class="section-header fade-up">
+        <p class="section-tag">Protocole</p>
+        <h2 class="section-title">Nos Tenues</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="tenues-grid">
+        <div class="tenue-card fade-up stagger-1">
+          <div class="tenue-icon">🎀</div>
+          <h3>Les Bénévoles</h3>
+          <ul>
+            <li>Chemise ou chemisier blanc</li>
+            <li>Tablier aux couleurs de la Confrérie</li>
+            <li>Canotier orné d'un ruban rouge et de cerises</li>
+            <li>Aucune médaille ni cordon</li>
+            <li>Aucune épitoge</li>
+          </ul>
+        </div>
+        <div class="tenue-card fade-up stagger-2">
+          <div class="tenue-icon">🎓</div>
+          <h3>Les Apprenti·e·s</h3>
+          <ul>
+            <li>Chemise ou chemisier blanc</li>
+            <li>Pantalon foncé</li>
+            <li>Cordon rouge et vert au col (cravate)</li>
+            <li>Épitoge aux couleurs de la Confrérie à l'épaule gauche</li>
+            <li>Canotier orné d'un ruban rouge et de cerises</li>
+            <li>Petit verre en étain</li>
+            <li>Petite médaille en étain</li>
+          </ul>
+        </div>
+        <div class="tenue-card fade-up stagger-3">
+          <div class="tenue-icon">🏰</div>
+          <h3>Compagnons &amp; Grades Supérieurs</h3>
+          <ul>
+            <li>Chemise blanche avec cordon rouge au col</li>
+            <li>Pantalon foncé</li>
+            <li>Cape « rouge cerise » surmontée d'une cape verte bordée d'hermine</li>
+            <li>Coiffe surmontée d'un plateau (la Crêpe)</li>
+            <li>Grosse médaille au cou (le Camembert)</li>
+            <li>Chope à dégustation en étain</li>
+          </ul>
+        </div>
+        <div class="tenue-card fade-up stagger-4">
+          <div class="tenue-icon">👑</div>
+          <h3>Gentes Dames &amp; Grades Supérieurs</h3>
+          <ul>
+            <li>Chemisier blanc avec cordon rouge au col</li>
+            <li>Jupe verte ou foncée (queue de cerise)</li>
+            <li>Bas gris ou noirs</li>
+            <li>Cape « rouge cerise » avec col vert et épitoge verte</li>
+            <li>Chapeau rouge avec bandeau vert garni de cerises</li>
+            <li>Grosse médaille au cou (le Camembert)</li>
+            <li>Chope à dégustation en étain</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LE GRAND CONSEIL ═══ -->
+  <section id="conseil">
+    <div class="container">
+      <div class="section-header fade-up">
+        <p class="section-tag">Hiérarchie</p>
+        <h2 class="section-title">Le Grand Conseil</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="conseil-grid">
+        <div class="conseil-group fade-up">
+          <h3>Les Hauts Dignitaires</h3>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Grand-Maître</div>
+              <div class="conseil-name">Nicolas CHARLES-PIRLOT</div>
+            </div>
+          </div>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Grand Chancelier</div>
+              <div class="conseil-name">Alain LECHAT</div>
+            </div>
+          </div>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Grand Argentier</div>
+              <div class="conseil-name">Agathe VANDEVELDE</div>
+            </div>
+          </div>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Maître des Cérémonies</div>
+              <div class="conseil-name">Sandrine MAQUET</div>
+            </div>
+          </div>
+        </div>
+        <div class="conseil-group fade-up">
+          <h3>Les Officiers</h3>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Garde des Sceaux</div>
+              <div class="conseil-name">Jonathan AVAUX</div>
+            </div>
+          </div>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Grand Chambellan</div>
+              <div class="conseil-name">Nathalie DE BELS</div>
+            </div>
+          </div>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Maître des Cuves</div>
+              <div class="conseil-name">Simon VAN DE VELDE</div>
+            </div>
+          </div>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Maître des Bouches</div>
+              <div class="conseil-name">Isabelle LEJEUNE</div>
+            </div>
+          </div>
+        </div>
+        <div class="conseil-group fade-up">
+          <h3>Les Lieutenants</h3>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Grand Bailli</div>
+              <div class="conseil-name">Thibaut FEUILLAUX</div>
+            </div>
+          </div>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Grand Héraut</div>
+              <div class="conseil-name">Simon COOL</div>
+            </div>
+          </div>
+          <div class="conseil-member">
+            <div>
+              <div class="conseil-role">Le Maître des Chais</div>
+              <div class="conseil-name">Jacky LOWETTE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LES MEMBRES ═══ -->
+  <section id="liste">
+    <div class="container">
+      <div class="section-header fade-up">
+        <p class="section-tag">Nos Rangs</p>
+        <h2 class="section-title">Les Membres de l'Ordre</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="membres-section fade-up">
+        <h3>🏅 Chevaliers d'Honneur</h3>
+        <div class="membres-list">
+          <div class="membre-item">Sieur Jean-Baptiste CLÉMENT</div>
+          <div class="membre-item">Dame Léontine DANLOY</div>
+          <div class="membre-item">Sieur Le Drapeau des Sapeurs et Artilleurs de Biercée</div>
+          <div class="membre-item">Dame Francine HAMERSCHMIDT</div>
+          <div class="membre-item">Sieur Grand-Maître Jacques BURNY</div>
+        </div>
+      </div>
+
+      <div class="membres-section fade-up">
+        <h3>⚔️ Chevaliers</h3>
+        <div class="membres-list">
+          <div class="membre-item">Ronald ROBERT</div>
+          <div class="membre-item">Émeric RUTH</div>
+        </div>
+      </div>
+
+      <div class="membres-section fade-up">
+        <h3>🍷 Compagnons &amp; Gentes Dames</h3>
+        <div class="membres-list">
+          <div class="membre-item">Lorraine DEMOULIN</div>
+          <div class="membre-item">Jean-François GILLARD</div>
+        </div>
+      </div>
+
+      <div class="membres-section fade-up">
+        <h3>🎓 Apprenti·e·s</h3>
+        <div class="membres-list">
+          <div class="membre-item">Hélène LAPOUGE</div>
+          <div class="membre-item">Nancy ROUSSELLE</div>
+          <div class="membre-item">Damien VAN BEVER</div>
+          <div class="membre-item">Béatrice VAN LANDEGHEM</div>
+        </div>
+      </div>
+
+      <div class="membres-section fade-up">
+        <h3>🎀 Bénévoles</h3>
+        <div class="membres-list">
+          <div class="membre-item">Ondine RUTH</div>
+        </div>
+      </div>
+
+      <div class="membres-section fade-up">
+        <h3>🏆 Médaillé·e·s</h3>
+        <div class="medailles-grid">
+          <div class="medaille-card">
+            <div class="medaille-title">Ambassadeur National</div>
+            <div class="medaille-name">Nathalie DEBELS</div>
+          </div>
+          <div class="medaille-card">
+            <div class="medaille-title">Ambassadeur International</div>
+            <div class="medaille-name">Jonathan AVAUX</div>
+          </div>
+          <div class="medaille-card">
+            <div class="medaille-title">Le Bourgeon</div>
+            <div class="medaille-name">Damien VAN BEVER</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NOS CHERS DISPARUS ═══ -->
+  <section id="disparus">
+    <div class="container">
+      <div class="section-header fade-up">
+        <p class="section-tag">In Memoriam</p>
+        <h2 class="section-title">Nos Chers Disparus</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="disparus-grid fade-up">
+        <div class="disparu-item">Maurice Aglave</div>
+        <div class="disparu-item">Irène Bridon</div>
+        <div class="disparu-item">Willy Burgeon</div>
+        <div class="disparu-item">Max Cassel</div>
+        <div class="disparu-item">Daniel Cotton</div>
+        <div class="disparu-item">Ronald Debilde</div>
+        <div class="disparu-item">Jacques Deflandre</div>
+        <div class="disparu-item">André Dussart</div>
+        <div class="disparu-item">José Dussart</div>
+        <div class="disparu-item">Guy Fonteyne</div>
+        <div class="disparu-item">Roger Foulon</div>
+        <div class="disparu-item">André Hugé (Père)</div>
+        <div class="disparu-item">Émile Lambert</div>
+        <div class="disparu-item">Francis Lannoy</div>
+        <div class="disparu-item">Eric Lebrun</div>
+        <div class="disparu-item">Roger Lévêque</div>
+        <div class="disparu-item">Herman Moreau</div>
+        <div class="disparu-item">Georges Philippart</div>
+        <div class="disparu-item">Georges Pire</div>
+        <div class="disparu-item">Cyrille Ramelot</div>
+        <div class="disparu-item">Léon Servotte</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section style="background:linear-gradient(135deg,var(--griotte),#4a0000);text-align:center;padding:4rem 2rem;">
+    <div class="fade-up">
+      <p style="color:var(--or);font-size:0.72rem;font-weight:600;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:0.75rem;">Rejoignez-nous</p>
+      <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin-bottom:1.5rem;">Devenez membre de la Confrérie</h2>
+      <a href="contact.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2rem;border-radius:100px;font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;background:var(--or);color:var(--noir);text-decoration:none;transition:all 0.3s;">Nous contacter</a>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="images/pocket-logo.png" alt="Blason">
+          <span class="footer-logo-text">Taste-Cerises de Biercée</span>
+        </div>
+        <p>&laquo; Défendre et promouvoir les traditions, le folklore et la gastronomie de la région et de notre terroir. &raquo;</p>
+      </div>
+      <div class="footer-col">
+        <h4>L'Ordre</h4>
+        <a href="index.html#histoire">Notre Histoire</a>
+        <a href="membres.html">Les Membres</a>
+        <a href="index.html#terroir">Le Terroir</a>
+        <a href="index.html#galerie">La Galerie</a>
+      </div>
+      <div class="footer-col">
+        <h4>Pratique</h4>
+        <a href="chapitre.html">Le Chapitre</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#rejoindre">Adhésion</a>
+        <a href="https://www.facebook.com/Confrerie.Taste.Cerises" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <a href="index.html">Mentions Légales</a>
+        <a href="index.html">Droit à l'Image</a>
+        <a href="index.html">Vie Privée</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Confrérie du Taste-Cerises de Biercée &mdash; 1975 / 2027</span>
+    </div>
+  </footer>
+
+  <div class="cherry-container" id="cherryContainer" aria-hidden="true"></div>
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script>
+    // Nav
+    document.getElementById('hamburger').addEventListener('click', function() {
+      var links = document.getElementById('navLinks');
+      this.classList.toggle('open');
+      links.classList.toggle('open');
+    });
+    document.querySelectorAll('#navLinks a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        document.getElementById('navLinks').classList.remove('open');
+        document.getElementById('hamburger').classList.remove('open');
+      });
+    });
+
+    // Scroll
+    window.addEventListener('scroll', function() {
+      document.getElementById('backToTop').classList.toggle('visible', scrollY > 400);
+    });
+
+    // Fade-in
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(function(el) { obs.observe(el); });
+
+    // Cherries
+    var cherryBox = document.getElementById('cherryContainer');
+    var lastY = 0, timer = 0;
+    var emojis = ['🍒', '🍒', '🍒', '🫐'];
+    window.addEventListener('scroll', function() {
+      var d = Math.abs(scrollY - lastY); lastY = scrollY;
+      if (d < 15 || Date.now() - timer < 180) return;
+      timer = Date.now();
+      var el = document.createElement('span');
+      el.className = 'cherry-particle';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = (5 + Math.random() * 90) + '%';
+      el.style.fontSize = (0.8 + Math.random() * 0.6) + 'rem';
+      el.style.animationDuration = (3 + Math.random() * 3) + 's';
+      cherryBox.appendChild(el);
+      el.addEventListener('animationend', function() { el.remove(); });
+    });
+  </script>
+</body>
+</html>
